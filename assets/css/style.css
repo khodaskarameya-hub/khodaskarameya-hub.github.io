@@ -309,6 +309,27 @@ em, .it { font-family: var(--serif); font-style: italic; font-weight: 400; }
 .contact-big a { text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 100% / 0 2px no-repeat; transition: background-size .6s var(--ease), color .3s; }
 .contact-big a:hover { background-size: 100% 2px; color: var(--accent); }
 .contact-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.contact .contact-big { margin: 14px 0 22px; }
+.contact .contact-big em { color: var(--accent); }
+.hire-sub { font-size: clamp(17px, 1.5vw, 20px); color: var(--ink-2); max-width: 38em; margin: 0 0 32px; }
+.hire { display: grid; grid-template-columns: repeat(3, 1fr); margin: 0 0 32px; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: var(--surface); }
+.hire div { padding: 18px 20px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.hire div:nth-child(3n) { border-right: 0; }
+.hire div:nth-last-child(-n+3) { border-bottom: 0; }
+.hire dt { font: 500 11.5px/1.2 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--mute); margin-bottom: 8px; }
+.hire dd { margin: 0; font-size: 15.5px; font-weight: 500; line-height: 1.45; }
+@media (max-width: 860px) {
+  .hire { grid-template-columns: 1fr 1fr; }
+  .hire div { border-right: 1px solid var(--line) !important; border-bottom: 1px solid var(--line) !important; }
+  .hire div:nth-child(2n) { border-right: 0 !important; }
+  .hire div:nth-last-child(-n+2) { border-bottom: 0 !important; }
+}
+@media (max-width: 520px) {
+  .hire { grid-template-columns: 1fr; }
+  .hire div, .hire div:nth-last-child(-n+2) { border-right: 0 !important; border-bottom: 1px solid var(--line) !important; }
+  .hire div:last-child { border-bottom: 0 !important; }
+}
+.hire-mail { margin: 18px 0 0; font: 500 13px/1 var(--mono); color: var(--mute); }
 .copy-btn { font: 500 13px/1 var(--mono); }
 .footer { border-top: 1px solid var(--line); padding: 28px 0 40px; color: var(--mute); font-size: 14px; }
 .footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
