@@ -74,11 +74,13 @@
 
 <nav class="phase-rail" aria-label="Case study sections">
   <div class="wrap">
-    <a href="#discover" data-phase="discover"><span>01</span>Discover</a>
-    <a href="#define" data-phase="define"><span>02</span>Define</a>
-    <a href="#design" data-phase="design"><span>03</span>Design</a>
-    <a href="#test" data-phase="test"><span>04</span>Test</a>
-    <a href="#deliver" data-phase="deliver"><span>05</span>Deliver</a>
+    <a href="#questions" data-phase="questions">Money questions</a>
+    <a href="#trail" data-phase="trail">Money trail</a>
+    <a href="#layout" data-phase="layout">Layout choices</a>
+    <a href="#roles" data-phase="roles">Roles</a>
+    <a href="#states" data-phase="states">Refund states</a>
+    <a href="#recon" data-phase="recon">Reconciliation</a>
+    <a href="#edge" data-phase="edge">Edge cases</a>
   </div>
   <div class="rail-progress"><i></i></div>
 </nav>
@@ -86,13 +88,8 @@
 <div class="cs-body">
 <div class="wrap">
 
-  <section class="phase" id="discover" aria-labelledby="ph-discover">
-    <header class="phase-head">
-      <div class="phase-num">Phase 01<b id="ph-discover">Discover</b></div>
-      <p>What a merchant is asking when they open the money pages, and where the answer lived.</p>
-    </header>
 
-    <div class="blk">
+    <div class="blk" id="questions">
       <span class="blk-tag">Overview<span class="src s-work">From my work</span></span>
       <div>
         <h2>Three money questions, three places to look</h2>
@@ -106,7 +103,7 @@
       </div>
     </div>
 
-    <div class="blk">
+    <div class="blk" id="trail">
       <span class="blk-tag">Money model<span class="src s-ext">Extended for this study</span></span>
       <div class="wide">
         <h2>The money trail, from payment to bank credit</h2>
@@ -131,12 +128,9 @@
         </div>
       </div>
     </div>
-  </section>
 
-  <section class="phase" id="define" aria-labelledby="ph-define">
-    <header class="phase-head"><div class="phase-num">Phase 02<b id="ph-define">Define</b></div><p>Where each answer should live, who can act on it, and what each refund state should say.</p></header>
 
-    <div class="blk">
+    <div class="blk" id="layout">
       <span class="blk-tag">Layout choices<span class="src s-work">From my work</span></span>
       <div>
         <h2>Where the money trail, refund date and breakdown appear</h2>
@@ -152,7 +146,7 @@
       </div>
     </div>
 
-    <div class="blk">
+    <div class="blk" id="roles">
       <span class="blk-tag">Roles<span class="src s-ext">Extended for this study</span></span>
       <div>
         <h2>Six roles, and what each can do with money</h2>
@@ -180,7 +174,7 @@
       </div>
     </div>
 
-    <div class="blk">
+    <div class="blk" id="states">
       <span class="blk-tag">Refund states<span class="src s-ext">Extended for this study</span></span>
       <div class="wide">
         <h2>Seven refund states and the sentence for each</h2>
@@ -188,10 +182,7 @@
         <figure class="fig"><img src="../../assets/images/case-studies/razorpay-refunds-settlements/refund-states.webp" width="2400" height="1400" alt="Refund state diagram with seven states: awaiting approval, requested, sent to card network, with customer's bank, credited, failed and can retry, and failed with money returned, plus the instant path and the merchant-facing sentence for each state" data-zoom loading="lazy"><figcaption><b>Refund states.</b> The instant path skips the network stages; a retriable failure loops back with another route; a final failure returns the money to the merchant's balance.</figcaption></figure>
       </div>
     </div>
-  </section>
 
-  <section class="phase" id="design" aria-labelledby="ph-design">
-    <header class="phase-head"><div class="phase-num">Phase 03<b id="ph-design">Design</b></div><p>Each screen answers one question and links to the next object in the chain.</p></header>
 
     <div class="blk">
       <span class="blk-tag">Before → after<span class="src s-work">From my work</span></span>
@@ -219,7 +210,7 @@
       </div>
     </div>
 
-    <div class="blk">
+    <div class="blk" id="recon">
       <span class="blk-tag">Reconciliation<span class="src s-ext">Extended for this study</span></span>
       <div class="wide">
         <h2>A month-end queue sorted by difference</h2>
@@ -227,10 +218,7 @@
         <figure class="fig"><img src="../../assets/images/case-studies/razorpay-refunds-settlements/recon-queue.webp" width="2400" height="1500" alt="Reconciliation view for March 2022: expected, credited and unexplained totals, settlements sorted by difference with reversed, on hold, partially settled and credited-late states at the top, and a side panel explaining a partially settled batch with three held payments and a Mark as explained action" data-zoom loading="lazy"><figcaption><b>Reconciliation.</b> Matched settlements sink. "Mark as explained" needs an audit note.</figcaption></figure>
       </div>
     </div>
-  </section>
 
-  <section class="phase" id="test" aria-labelledby="ph-test">
-    <header class="phase-head"><div class="phase-num">Phase 04<b id="ph-test">Test</b></div><p>Checking the layouts against large volumes and the unhappy paths. These are design checks, not sessions with merchants.</p></header>
 
     <div class="blk">
       <span class="blk-tag">Data tables<span class="src s-ext">Extended for this study</span></span>
@@ -241,7 +229,7 @@
       </div>
     </div>
 
-    <div class="blk">
+    <div class="blk" id="edge">
       <span class="blk-tag">Edge cases<span class="src s-ext">Extended for this study</span></span>
       <div class="wide">
         <h2>Refunds and settlements off the happy path</h2>
@@ -260,10 +248,7 @@
         </table></div>
       </div>
     </div>
-  </section>
 
-  <section class="phase" id="deliver" aria-labelledby="ph-deliver">
-    <header class="phase-head"><div class="phase-num">Phase 05<b id="ph-deliver">Deliver</b></div><p>How I'd release the extended parts, from read-only to transactional, and how I'd judge them.</p></header>
 
     <div class="blk">
       <span class="blk-tag">Rollout<span class="src s-prop">Proposed</span></span>
@@ -292,7 +277,6 @@
         <p>Naming things the way merchants say them, "where the money is" and "customer sees it by", did more for clarity than any layout change. And every finance screen should end at a figure and a reference the merchant can match outside the dashboard, because that bank line is what they check us against.</p>
       </div>
     </div>
-  </section>
 
   <nav class="next" aria-label="Next case study"><a href="../aisle-ai-shopping-assistant/"><div><span class="label">Next case study</span><b>Aisle, an AI shopping assistant</b></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></nav>
 </div>

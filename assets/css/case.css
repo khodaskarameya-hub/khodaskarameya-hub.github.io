@@ -205,3 +205,7 @@
 .vl-type .spec-meta span { display: block; font: 400 12px/1.5 var(--mono); color: var(--mute); }
 .vl-type .spec-meta p { margin: 6px 0 0 !important; font-size: 13.5px !important; }
 @media (max-width: 700px) { .vl-type > div { grid-template-columns: 1fr; gap: 10px; } }
+
+/* No fixed phase wrapper: blocks sit directly in the body; rail links jump to key decisions */
+.cs-body > .wrap > .blk:first-child { padding-top: clamp(40px, 6vw, 72px); }
+.blk[id] { scroll-margin-top: 130px; }

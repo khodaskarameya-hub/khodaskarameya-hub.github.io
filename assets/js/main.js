@@ -110,7 +110,8 @@
   /* ---------- Case study: phase rail ---------- */
   var rail = $(".phase-rail");
   if (rail && "IntersectionObserver" in window) {
-    var links = $$("a[data-phase]", rail), phases = $$(".phase[id]");
+    var links = $$("a[data-phase]", rail);
+    var phases = links.map(function (a) { return document.getElementById(a.getAttribute("data-phase")); }).filter(Boolean);
     var po = new IntersectionObserver(function (es) {
       es.forEach(function (e) {
         if (!e.isIntersecting) return;

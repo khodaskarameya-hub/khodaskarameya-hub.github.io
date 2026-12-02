@@ -77,11 +77,12 @@
 
 <nav class="phase-rail" aria-label="Case study sections">
   <div class="wrap">
-    <a href="#discover" data-phase="discover"><span>01</span>Discover</a>
-    <a href="#define" data-phase="define"><span>02</span>Define</a>
-    <a href="#design" data-phase="design"><span>03</span>Design</a>
-    <a href="#test" data-phase="test"><span>04</span>Test</a>
-    <a href="#deliver" data-phase="deliver"><span>05</span>Deliver</a>
+    <a href="#research" data-phase="research">Research</a>
+    <a href="#rules" data-phase="rules">Rules as UX</a>
+    <a href="#ai" data-phase="ai">AI principles</a>
+    <a href="#screens" data-phase="screens">Screens</a>
+    <a href="#visual" data-phase="visual">Visual language</a>
+    <a href="#failures" data-phase="failures">Failure modes</a>
   </div>
   <div class="rail-progress"><i></i></div>
 </nav>
@@ -89,9 +90,7 @@
 <div class="cs-body">
 <div class="wrap">
 
-  <section class="phase" id="discover" aria-labelledby="ph-discover">
-    <header class="phase-head"><div class="phase-num">Phase 01<b id="ph-discover">Discover</b></div><p>Read the rules, then review how dispute flows usually work.</p></header>
-    <div class="blk"><span class="blk-tag">Research</span><div>
+    <div class="blk" id="research"><span class="blk-tag">Research</span><div>
       <h2>What a typical dispute flow gets wrong</h2>
       <p>I walked through the common shape of in-app dispute flows against Nielsen's 10 heuristics. These are generalised patterns, not one bank, and no participants were involved. I then read Regulation E §1005.11 for the debit deadlines and two sets of human-AI guidelines (see References).</p>
       <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Pattern today</th><th>Heuristic it breaks</th><th>Requirement for Clearcharge</th></tr></thead><tbody>
@@ -102,16 +101,13 @@
         <tr><td>"We'll be in touch" after submitting</td><td>Visibility of system status</td><td>A dated timeline, including temporary credit</td></tr>
       </tbody></table></div>
     </div></div>
-  </section>
 
-  <section class="phase" id="define" aria-labelledby="ph-define">
-    <header class="phase-head"><div class="phase-num">Phase 02<b id="ph-define">Define</b></div><p>The regulation did most of the defining. The design job was to make it visible.</p></header>
-    <div class="blk"><span class="blk-tag">Rules as UX</span><div class="wide">
+    <div class="blk" id="rules"><span class="blk-tag">Rules as UX</span><div class="wide">
       <h2>Regulation E deadlines, mapped to screen copy</h2>
       <p>For debit cards, these deadlines are commitments the bank already has to keep, yet most flows hide them. I gave each one a line of customer-facing copy.</p>
       <figure class="fig"><img src="../../assets/images/case-studies/clearcharge/timeline.webp" width="2400" height="1200" alt="Diagram: the Regulation E deadlines (60-day report window, notice received, 10 business days, 45 and 90 days) on a timeline, each matched with the customer-facing copy that shows it as a date" data-zoom loading="lazy"><figcaption>Dates assume a point-of-sale purchase reported Nov 4. The app only shows the deadlines that apply to this dispute.</figcaption></figure>
     </div></div>
-    <div class="blk"><span class="blk-tag">AI principles</span><div>
+    <div class="blk" id="ai"><span class="blk-tag">AI principles</span><div>
       <h2>What the assistant is allowed to do</h2>
       <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Behaviour</th><th>Allowed</th><th>Guideline</th></tr></thead><tbody>
         <tr><td>Say what a charge "probably" is, with evidence the customer can check</td><td><span class="chip ai">Assistant</span></td><td>G1 what it can do · G11 why</td></tr>
@@ -121,11 +117,8 @@
       </tbody></table></div>
       <p>The explanation comes before the dispute and never replaces it. "I recognize it now" and "Something's wrong" are equal buttons, so some people will still dispute charges that turn out to be theirs. That is their right, and the triage step makes those disputes better formed.</p>
     </div></div>
-  </section>
 
-  <section class="phase" id="design" aria-labelledby="ph-design">
-    <header class="phase-head"><div class="phase-num">Phase 03<b id="ph-design">Design</b></div><p>Four screens: explain, triage, review, track.</p></header>
-    <div class="blk"><span class="blk-tag">Before → after</span><div class="wide">
+    <div class="blk" id="screens"><span class="blk-tag">Before → after</span><div class="wide">
       <h2>The dispute form, before and after</h2>
       <div class="ba-pair">
         <figure><img src="../../assets/images/case-studies/clearcharge/before.webp" width="1040" height="1920" alt="Before: a generic dispute form with the raw card descriptor, a reason-code dropdown, chargeback types, an empty description box and 'We'll be in touch'" data-zoom loading="lazy"><span class="ba-tag b">Before</span></figure>
@@ -134,7 +127,7 @@
       <p class="ba-cap">Left: a typical "raise a dispute" form, recreated as a generalised pattern. Right: the same wrong-amount case in Clearcharge. The merchant is named, the maths is done, the statement is drafted and editable, and every step has a date.</p>
       <figure class="fig"><img src="../../assets/images/case-studies/clearcharge/screens.webp" width="2400" height="1500" alt="Two screens: the transaction explanation with evidence and two equal buttons, and the five-option triage showing the consequence of each choice" data-zoom loading="lazy"><figcaption>The explanation is hedged and shows its sources. Each triage option says what happens to the card before the customer picks it.</figcaption></figure>
     </div></div>
-    <div class="blk"><span class="blk-tag">Visual language</span><div class="wide">
+    <div class="blk" id="visual"><span class="blk-tag">Visual language</span><div class="wide">
       <h2>Colour and type for a worried cardholder</h2>
       <p>Someone looking at a charge they don't recognise is already anxious about money. I wanted the screens to read like a calm letter from a careful bank: soft off-white space, one deep green for everything the bank commits to, and colour only where it means something.</p>
       <div class="vl-sw">
@@ -154,11 +147,8 @@
              <div class="spec-meta"><b>IBM Plex Mono · Data</b><span>500 / 12–13 px</span><p>Why: the raw descriptor matches the paper statement character for character, and the timeline dates read as fixed commitments.</p></div></div>
       </div>
     </div></div>
-  </section>
 
-  <section class="phase" id="test" aria-labelledby="ph-test">
-    <header class="phase-head"><div class="phase-num">Phase 04<b id="ph-test">Test</b></div><p>Not run yet. How the AI fails safely, and how I'd check the flow.</p></header>
-    <div class="blk"><span class="blk-tag">Failure modes</span><div>
+    <div class="blk" id="failures"><span class="blk-tag">Failure modes</span><div>
       <h2>When the AI is wrong, and how I'd test for it</h2>
       <div class="tbl-wrap"><table class="tbl"><thead><tr><th>If the AI…</th><th>Risk</th><th>What the interface does</th></tr></thead><tbody>
         <tr><td>Names the wrong merchant, or can't name one</td><td>A real fraud claim is dropped</td><td>Hedged, evidence-led copy; no guess when unsure; "Something's wrong" stays equal</td></tr>
@@ -168,10 +158,7 @@
       </tbody></table></div>
       <p>To check it, I'd run an unmoderated test of familiar and unfamiliar charges with and without explanations, including a few planted wrong ones, to see whether people correctly say "that's mine" and still challenge a bad explanation. A walkthrough with people who have disputed before would check whether they can say when they'll get money back without looking.</p>
     </div></div>
-  </section>
 
-  <section class="phase" id="deliver" aria-labelledby="ph-deliver">
-    <header class="phase-head"><div class="phase-num">Phase 05<b id="ph-deliver">Deliver</b></div><p>What a launch would be judged on, and what I took from the project.</p></header>
     <div class="blk"><span class="blk-tag">Measuring it</span><div>
       <h2>How I'd know it worked</h2>
       <ul>
@@ -194,7 +181,6 @@
         <li>Nielsen, J., <a href="https://www.nngroup.com/articles/ten-usability-heuristics/" target="_blank" rel="noopener">10 Usability Heuristics for User Interface Design</a>, Nielsen Norman Group.</li>
       </ol>
     </div></div>
-  </section>
 
   <nav class="next" aria-label="Next case study"><a href="../razorpay-payment-links/"><div><span class="label">Next case study</span><b>Payment Links &amp; Pages</b></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></nav>
 </div>

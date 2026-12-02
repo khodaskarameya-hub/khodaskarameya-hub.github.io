@@ -73,11 +73,12 @@
 
 <nav class="phase-rail" aria-label="Case study sections">
   <div class="wrap">
-    <a href="#discover" data-phase="discover"><span>01</span>Discover</a>
-    <a href="#define" data-phase="define"><span>02</span>Define</a>
-    <a href="#design" data-phase="design"><span>03</span>Design</a>
-    <a href="#test" data-phase="test"><span>04</span>Test</a>
-    <a href="#deliver" data-phase="deliver"><span>05</span>Deliver</a>
+    <a href="#why" data-phase="why">Why a composite</a>
+    <a href="#findings" data-phase="findings">Findings</a>
+    <a href="#visual" data-phase="visual">Visual language</a>
+    <a href="#screens" data-phase="screens">Payment step</a>
+    <a href="#scripts" data-phase="scripts">Test scripts</a>
+    <a href="#fixes" data-phase="fixes">Fix order</a>
   </div>
   <div class="rail-progress"><i></i></div>
 </nav>
@@ -85,13 +86,8 @@
 <div class="cs-body">
 <div class="wrap">
 
-  <section class="phase" id="discover" aria-labelledby="ph-discover">
-    <header class="phase-head">
-      <div class="phase-num">Phase 01<b id="ph-discover">Discover</b></div>
-      <p>Pick failure patterns that are known to be common, build them into one checkout, and review it properly.</p>
-    </header>
 
-    <div class="blk">
+    <div class="blk" id="why">
       <span class="blk-tag">Why a composite</span>
       <div>
         <h2>A fictional store built from real patterns</h2>
@@ -117,11 +113,8 @@
       </div>
     </div>
 
-  </section>
 
-  <section class="phase" id="define" aria-labelledby="ph-define">
-    <header class="phase-head"><div class="phase-num">Phase 02<b id="ph-define">Define</b></div><p>Rate each pattern by what it costs the customer, then group them by moment.</p></header>
-    <div class="blk"><span class="blk-tag">Findings</span><div class="wide">
+    <div class="blk" id="findings"><span class="blk-tag">Findings</span><div class="wide">
       <h2>18 patterns, rated by cost to the customer</h2>
       <p><strong>Blocker:</strong> someone can't complete checkout. <strong>High:</strong> they can, with serious effort or risk of error. <strong>Medium:</strong> harder than it should be. The ten most costly:</p>
       <div class="tbl-wrap"><table class="tbl">
@@ -142,11 +135,8 @@
       <p class="ba-cap">The other eight: low-contrast borders, links, button and "Resend"; a 14px custom checkbox; no <code>autocomplete</code> tokens; an expiry error with no suggestion; six unlabelled code boxes.</p>
       <p>Grouped by when they happen, the rows fall into three moments: people lose their place (labels, focus), can't recover from mistakes (errors), and get stopped at the last step (verification). I designed for those moments instead of ticking off rows.</p>
     </div></div>
-  </section>
 
-  <section class="phase" id="design" aria-labelledby="ph-design">
-    <header class="phase-head"><div class="phase-num">Phase 03<b id="ph-design">Design</b></div><p>Native controls first, then words, then focus. And a look that suits the store.</p></header>
-    <div class="blk"><span class="blk-tag">Visual language</span><div class="wide">
+    <div class="blk" id="visual"><span class="blk-tag">Visual language</span><div class="wide">
       <h2>A calm shop that reads clearly</h2>
       <p>Larkspur sells kettles, teapots and stoneware mugs to people who care about a slow morning cup. I kept the look cool and quiet: ink text on white, a pale mist for the order summary, and one deep lagoon teal for the action that matters. Interactive things (links, the focus ring, spec markers) get their own violet, named after the flower, so focus never looks like "selected" or "pay". Every pair below was checked with the WCAG contrast formula.</p>
       <div class="vl-sw">
@@ -166,7 +156,7 @@
              <div class="spec-meta"><b>Atkinson Hyperlegible Mono · Spec layer</b><span>400–500 / 10.5–11 px</span><p>Why: the same legibility in monospace, used only for the review's own layer (finding IDs, announcements) so it never reads as store UI.</p></div></div>
       </div>
     </div></div>
-    <div class="blk"><span class="blk-tag">Before → after</span><div class="wide">
+    <div class="blk" id="screens"><span class="blk-tag">Before → after</span><div class="wide">
       <h2>The payment step, before and after</h2>
       <p>Same card, same two mistakes. Payment errors are where an inaccessible checkout loses people:</p>
       <div class="ba">
@@ -194,13 +184,10 @@
       </table></div>
       <figure class="fig"><img src="../../assets/images/case-studies/checkout-accessibility-audit/focus-order.webp" width="2400" height="1500" alt="Redesigned shipping form with focus order markers 1 to 9 in reading order, next to a spec panel listing the intended screen reader announcement for key steps" data-zoom loading="lazy"><figcaption><b>Focus order.</b> One path in reading order, with the words a screen reader should say. Exact wording varies by screen reader and browser.</figcaption></figure>
     </div></div>
-  </section>
 
-  <section class="phase" id="test" aria-labelledby="ph-test">
-    <header class="phase-head"><div class="phase-num">Phase 04<b id="ph-test">Test</b></div><p>Scripts anyone on a team could repeat. Not run with users.</p></header>
-    <div class="blk"><span class="blk-tag">Test scripts</span><div>
+    <div class="blk" id="scripts"><span class="blk-tag">Test scripts</span><div>
       <h2>Screen reader and voice control scripts, per step</h2>
-      <p>Voice control depends on 2.5.3 Label in Name: people say what they see.</p>
+      <p>Scripts anyone on a team could repeat; I haven't run them with users yet. Voice control depends on 2.5.3 Label in Name: people say what they see.</p>
       <div class="tbl-wrap"><table class="tbl">
         <thead><tr><th>Step</th><th>Screen reader / voice</th><th>Pass if…</th></tr></thead>
         <tbody>
@@ -211,11 +198,8 @@
       </table></div>
       <p class="note">Next would be paid, moderated sessions with daily screen reader users, keyboard and switch users, and people with low vision or cognitive disabilities.</p>
     </div></div>
-  </section>
 
-  <section class="phase" id="deliver" aria-labelledby="ph-deliver">
-    <header class="phase-head"><div class="phase-num">Phase 05<b id="ph-deliver">Deliver</b></div><p>An order to ship fixes in, and how I'd know they worked.</p></header>
-    <div class="blk"><span class="blk-tag">Fix order</span><div>
+    <div class="blk" id="fixes"><span class="blk-tag">Fix order</span><div>
       <h2>Which fixes I'd ship first</h2>
       <p>About half the fixes live in shared components (labels, focus ring, select, checkbox, contrast), so I'd ship those first, with paste allowed. Then the error summary, single code field and billing reuse. Replacing the CAPTCHA comes last, since it needs a fraud team and a gradual rollout. I wouldn't A/B test access fixes: a split test keeps some people on a checkout they can't finish.</p>
     </div></div>
@@ -245,7 +229,6 @@
         <li>WebAIM, <a href="https://webaim.org/projects/million/" target="_blank" rel="noopener">The WebAIM Million</a></li>
       </ol>
     </div></div>
-  </section>
 
   <nav class="next" aria-label="Next case study"><a href="../clearcharge-card-disputes/"><div><span class="label">Next case study</span><b>Clearcharge, card disputes</b></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></nav>
 </div>

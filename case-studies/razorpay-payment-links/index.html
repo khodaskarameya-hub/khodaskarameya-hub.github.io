@@ -73,11 +73,13 @@
 
 <nav class="phase-rail" aria-label="Case study sections">
   <div class="wrap">
-    <a href="#discover" data-phase="discover"><span>01</span>Discover</a>
-    <a href="#define" data-phase="define"><span>02</span>Define</a>
-    <a href="#design" data-phase="design"><span>03</span>Design</a>
-    <a href="#test" data-phase="test"><span>04</span>Test</a>
-    <a href="#deliver" data-phase="deliver"><span>05</span>Deliver</a>
+    <a href="#problem" data-phase="problem">The problem</a>
+    <a href="#states" data-phase="states">Link states</a>
+    <a href="#create" data-phase="create">Create form</a>
+    <a href="#payer" data-phase="payer">Payer page</a>
+    <a href="#roles" data-phase="roles">Roles</a>
+    <a href="#edge" data-phase="edge">Edge cases</a>
+    <a href="#measure" data-phase="measure">Measuring it</a>
   </div>
   <div class="rail-progress"><i></i></div>
 </nav>
@@ -85,13 +87,8 @@
 <div class="cs-body">
 <div class="wrap">
 
-  <section class="phase" id="discover" aria-labelledby="ph-discover">
-    <header class="phase-head">
-      <div class="phase-num">Phase 01<b id="ph-discover">Discover</b></div>
-      <p>Two people use every link: the merchant who sets it up and a payer who never asked for it.</p>
-    </header>
 
-    <div class="blk">
+    <div class="blk" id="problem">
       <span class="blk-tag">Problem<span class="src s-work">From my work</span></span>
       <div>
         <h2>Where merchants and payers got stuck</h2>
@@ -138,22 +135,16 @@
           </div>
       </div>
     </div>
-  </section>
 
-  <section class="phase" id="define" aria-labelledby="ph-define">
-    <header class="phase-head"><div class="phase-num">Phase 02<b id="ph-define">Define</b></div><p>Writing down the states a link can be in, so every screen and message could agree.</p></header>
 
-    <div class="blk"><span class="blk-tag">Link states<span class="src s-ext">Extended for this study</span></span><div class="wide">
+    <div class="blk" id="states"><span class="blk-tag">Link states<span class="src s-ext">Extended for this study</span></span><div class="wide">
       <h2>The seven states a link can be in</h2>
       <p>For this study, I listed every state a link can be in (Draft, Active, Partly paid, Paid, Refunded, Expired, Cancelled) and the moves between them. The status pill, reminder copy, payer page and receipt all read from this list. Reminders and duplicate payments are events: they change what we say, never the status.</p>
       <figure class="fig"><img src="../../assets/images/case-studies/razorpay-payment-links/link-states.webp" width="2400" height="1500" alt="State diagram of a payment link: Draft, Active, Partly paid, Paid, Refunded, Expired and Cancelled, with labelled transitions and a list of events that do not change state" data-zoom loading="lazy"><figcaption><b>Link lifecycle.</b> Terminal states have a double border. Full payment skips "Partly paid".</figcaption></figure>
     </div></div>
-  </section>
 
-  <section class="phase" id="design" aria-labelledby="ph-design">
-    <header class="phase-head"><div class="phase-num">Phase 03<b id="ph-design">Design</b></div><p>Merchant screens first, then the page their customer opens.</p></header>
 
-    <div class="blk"><span class="blk-tag">Create form<span class="src s-work">From my work</span></span><div class="wide">
+    <div class="blk" id="create"><span class="blk-tag">Create form<span class="src s-work">From my work</span></span><div class="wide">
       <h2>The create form, before and after</h2>
       <p>The create form moved out of a dense modal into four labelled steps, with the customer's view beside the form. Rules like partial payments and expiry became switches that say what they will do, in rupees and dates. Frequent users take a click or two more, so step labels and "Save as draft" let them jump ahead.</p>
       <div class="ba">
@@ -192,7 +183,7 @@
       <p>Hidden conditional fields are never required, so a payer can't be blocked by a field they can't see.</p>
     </div></div>
 
-    <div class="blk"><span class="blk-tag">Payer page<span class="src s-work">From my work</span></span><div class="wide">
+    <div class="blk" id="payer"><span class="blk-tag">Payer page<span class="src s-work">From my work</span></span><div class="wide">
       <h2>The payer page, before and after</h2>
       <p>The payer didn't ask for this link, and a short URL asking for money is exactly what fraud looks like. So the branded page answers who is asking before how much.</p>
       <div class="ba-pair">
@@ -216,7 +207,7 @@
       </div>
     </div></div>
 
-    <div class="blk"><span class="blk-tag">Roles<span class="src s-ext">Extended for this study</span></span><div>
+    <div class="blk" id="roles"><span class="blk-tag">Roles<span class="src s-ext">Extended for this study</span></span><div>
       <h2>What each role can do with a link</h2>
       <p>For this study, I mapped which teammates can move money and which can only look. Roles follow the same model as the <a href="../razorpay-refunds-settlements/">Refunds study</a>. Actions a role can't take are shown disabled with a one-line reason, never hidden.</p>
       <div class="tbl-wrap"><table class="tbl">
@@ -231,11 +222,8 @@
         </tbody>
       </table></div>
     </div></div>
-  </section>
 
-  <section class="phase" id="test" aria-labelledby="ph-test">
-    <header class="phase-head"><div class="phase-num">Phase 04<b id="ph-test">Test</b></div><p>Checking the designs against cases where money could move in a way someone didn't expect.</p></header>
-    <div class="blk"><span class="blk-tag">Edge cases<span class="src s-ext">Extended for this study</span></span><div>
+    <div class="blk" id="edge"><span class="blk-tag">Edge cases<span class="src s-ext">Extended for this study</span></span><div>
       <h2>Six cases where money could go wrong</h2>
       <p>For this study, I walked each case through the state model. If the answer needed a state that didn't exist, the model changed first, then the screens.</p>
       <ul>
@@ -247,10 +235,7 @@
         <li>An SMS or WhatsApp message fails: delivery status shows per channel, with "Resend by email".</li>
       </ul>
     </div></div>
-  </section>
 
-  <section class="phase" id="deliver" aria-labelledby="ph-deliver">
-    <header class="phase-head"><div class="phase-num">Phase 05<b id="ph-deliver">Deliver</b></div><p>What changed in the screens, how I'd roll it out, and how I'd know it worked.</p></header>
 
     <div class="blk"><span class="blk-tag">What changed<span class="src s-work">From my work</span></span><div class="wide"><h2>The main screens, before and after</h2>
       <div class="changes">
@@ -274,7 +259,7 @@
       <p>I'd pause if duplicate payments or payments on expired links went up at all.</p>
     </div></div>
 
-    <div class="blk"><span class="blk-tag">Measuring it<span class="src s-prop">Proposed</span></span><div>
+    <div class="blk" id="measure"><span class="blk-tag">Measuring it<span class="src s-prop">Proposed</span></span><div>
       <h2>How I'd know it worked</h2>
       <ul>
         <li>Links paid before expiry: the share of shared links that reach Paid in time, read from link status events.</li>
@@ -287,7 +272,6 @@
       <h2>What I'd carry forward</h2>
       <p>Mapping the whole job, not only the form, showed that the uncertain moments came before sending and after it. Showing the customer's view while configuring turned settings into something the merchant could check.</p>
     </div></div>
-  </section>
 
   <nav class="next" aria-label="Next case study"><a href="../flipkart-video-shopping/"><div><span class="label">Next case study</span><b>Video-led shopping</b></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></nav>
 </div>

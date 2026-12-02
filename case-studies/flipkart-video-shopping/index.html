@@ -74,11 +74,13 @@
 
 <nav class="phase-rail" aria-label="Case study sections">
   <div class="wrap">
-    <a href="#discover" data-phase="discover"><span>01</span>Discover</a>
-    <a href="#define" data-phase="define"><span>02</span>Define</a>
-    <a href="#design" data-phase="design"><span>03</span>Design</a>
-    <a href="#test" data-phase="test"><span>04</span>Test</a>
-    <a href="#deliver" data-phase="deliver"><span>05</span>Deliver</a>
+    <a href="#problem" data-phase="problem">The problem</a>
+    <a href="#tradeoffs" data-phase="tradeoffs">Trade-offs</a>
+    <a href="#screens" data-phase="screens">Screens</a>
+    <a href="#pdp" data-phase="pdp">Product page</a>
+    <a href="#gestures" data-phase="gestures">Gestures</a>
+    <a href="#edge" data-phase="edge">Edge cases</a>
+    <a href="#measure" data-phase="measure">Measuring it</a>
   </div>
   <div class="rail-progress"><i></i></div>
 </nav>
@@ -86,13 +88,8 @@
 <div class="cs-body">
 <div class="wrap">
 
-  <section class="phase" id="discover" aria-labelledby="ph-discover">
-    <header class="phase-head">
-      <div class="phase-num">Phase 01<b id="ph-discover">Discover</b></div>
-      <p>Where the path from a video to a product broke.</p>
-    </header>
 
-    <div class="blk">
+    <div class="blk" id="problem">
       <span class="blk-tag">Problem<span class="src s-work">From my work</span></span>
       <div>
         <h2>Watching a video, then searching for what was in it</h2>
@@ -113,12 +110,9 @@
         </ul>
       </div>
     </div>
-  </section>
 
-  <section class="phase" id="define" aria-labelledby="ph-define">
-    <header class="phase-head"><div class="phase-num">Phase 02<b id="ph-define">Define</b></div><p>The question, and the three choices it led to.</p></header>
 
-    <div class="blk"><span class="blk-tag">Trade-offs<span class="src s-ext">Extended for this study</span></span><div>
+    <div class="blk" id="tradeoffs"><span class="blk-tag">Trade-offs<span class="src s-ext">Extended for this study</span></span><div>
       <h2>Three choices in the pattern, and what each cost</h2>
       <p class="quote">How might we take shoppers from a product they saw in a video to everything they need to buy it, without losing the video?</p>
       <p>A buy button alone would still pull people out of the video. For this study, I wrote down the reasoning behind the main choices.</p>
@@ -131,12 +125,9 @@
         </tbody>
       </table></div>
     </div></div>
-  </section>
 
-  <section class="phase" id="design" aria-labelledby="ph-design">
-    <header class="phase-head"><div class="phase-num">Phase 03<b id="ph-design">Design</b></div><p>The screens, the product page hand-off, and what the content underneath had to carry.</p></header>
 
-    <div class="blk"><span class="blk-tag">Screens<span class="src s-work">From my work</span></span><div class="wide">
+    <div class="blk" id="screens"><span class="blk-tag">Screens<span class="src s-work">From my work</span></span><div class="wide">
       <h2>The journey, screen by screen</h2>
       <div class="fig-row" style="--n:5">
         <figure class="fig"><img src="../../assets/images/case-studies/flipkart-video-shopping/j1.webp" width="960" height="1880" alt="Shoppable video feed with tags on a beanie and a denim overshirt and a tray reading 3 products in this video" data-zoom loading="lazy"><figcaption><b>1 · Discover.</b> Tags on the items, every product in the tray.</figcaption></figure>
@@ -153,7 +144,7 @@
       <p class="ba-cap">Recreated. Before, the caption was the only link (“search black biker jacket”). After, one tap on the tag opens the exact item over the paused video.</p>
     </div></div>
 
-    <div class="blk"><span class="blk-tag">Product page<span class="src s-work">From my work</span></span><div>
+    <div class="blk" id="pdp"><span class="blk-tag">Product page<span class="src s-work">From my work</span></span><div>
       <h2>The product page, before and after</h2>
       <div class="ba-pair">
         <figure><img src="../../assets/images/case-studies/flipkart-video-shopping/before-pdp.webp" width="960" height="1880" alt="Before: search for a black biker jacket lands on a tan corduroy lookalike with no size chosen and generic similar products" data-zoom loading="lazy"><span class="ba-tag b">Before</span></figure>
@@ -179,12 +170,9 @@
       <h2>Conversational shopping and AI-assisted explorations</h2>
       <p>Alongside the video work, I contributed to conversational shopping and AI-assisted explorations (2023–24). They were explorations, not shipped features. My concept <a href="../aisle-ai-shopping-assistant/">Aisle</a> continues this thinking.</p>
     </div></div>
-  </section>
 
-  <section class="phase" id="test" aria-labelledby="ph-test">
-    <header class="phase-head"><div class="phase-num">Phase 04<b id="ph-test">Test</b></div><p>For this study, I checked the patterns against gestures, slow networks and unhappy paths.</p></header>
 
-    <div class="blk"><span class="blk-tag">Gestures<span class="src s-ext">Extended for this study</span></span><div class="wide">
+    <div class="blk" id="gestures"><span class="blk-tag">Gestures<span class="src s-ext">Extended for this study</span></span><div class="wide">
       <h2>Adding shopping taps to a feed that already had five gestures</h2>
       <p>Every new tap on a video feed competes with one people already know. These are the rules I'd give design and engineering for what each gesture does in each state.</p>
       <figure class="fig"><img src="../../assets/images/case-studies/flipkart-video-shopping/gestures.webp" width="2400" height="1500" alt="Gesture map: the feed with zones for vertical swipe, tap, double-tap, long-press and edge swipe, plus tag taps and the tray, next to four conflict rules" data-zoom loading="lazy"><figcaption><b>Gesture map.</b> Five existing gestures, two added for shopping.</figcaption></figure>
@@ -206,7 +194,7 @@
       <figure class="fig"><img src="../../assets/images/case-studies/flipkart-video-shopping/network.webp" width="2400" height="1640" alt="Three states: slow network with products listed before the video loads, data saver with Tap to play about 3 MB, and an offline product sheet warning that price and stock may have changed" data-zoom loading="lazy"><figcaption><b>Low-network states.</b> Striped placeholders mean “not loaded yet”, not “missing”.</figcaption></figure>
     </div></div>
 
-    <div class="blk"><span class="blk-tag">Edge cases<span class="src s-ext">Extended for this study</span></span><div class="wide">
+    <div class="blk" id="edge"><span class="blk-tag">Edge cases<span class="src s-ext">Extended for this study</span></span><div class="wide">
       <h2>Ten cases outside the happy path</h2>
       <div class="tbl-wrap"><table class="tbl">
         <thead><tr><th>#</th><th>Case</th><th>Behaviour</th></tr></thead>
@@ -224,17 +212,14 @@
         </tbody>
       </table></div>
     </div></div>
-  </section>
 
-  <section class="phase" id="deliver" aria-labelledby="ph-deliver">
-    <header class="phase-head"><div class="phase-num">Phase 05<b id="ph-deliver">Deliver</b></div><p>How I'd roll it out and measure it, and what I took away.</p></header>
 
     <div class="blk"><span class="blk-tag">Rollout<span class="src s-prop">Proposed</span></span><div>
       <h2>Rolling out by category, simplest fit first</h2>
       <p>Home decor rarely has a size problem; apparel almost always does. I'd start with single-product videos in home and accessories, add multi-product lists for footwear and bags, then bring in the variant seen and creator size for apparel, and turn on Shop the look and the full set of suggestions last. Each stage would move on only if wrong-variant taps and returns stay low.</p>
     </div></div>
 
-    <div class="blk"><span class="blk-tag">Measuring it<span class="src s-prop">Proposed</span></span><div>
+    <div class="blk" id="measure"><span class="blk-tag">Measuring it<span class="src s-prop">Proposed</span></span><div>
       <h2>How I'd know it worked</h2>
       <ul>
         <li>Video-to-product tap rate: the share of video views with at least one tag or tray tap. It shows whether shoppers can find what they saw.</li>
@@ -248,7 +233,6 @@
       <h2>What I'd carry forward</h2>
       <p>The video was the reason to buy, so keeping it on screen shaped almost every other choice. Writing this study also showed me how many trust problems sit in the content rather than the screens, and how much a written gesture table helps when several interactions share one surface.</p>
     </div></div>
-  </section>
 
   <nav class="next" aria-label="Next case study"><a href="../razorpay-refunds-settlements/"><div><span class="label">Next case study</span><b>Refunds &amp; settlements</b></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></nav>
 </div>
