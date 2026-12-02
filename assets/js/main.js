@@ -17,6 +17,11 @@
   /* Rotating words */
   var rot = $(".rot");
   if (rot && !reduce) {
+    /* Extra words live in data-words so the H1 text appears once in the HTML */
+    (rot.getAttribute("data-words") || "").split("|").forEach(function (w) {
+      if (!w) return;
+      var s = document.createElement("span"); s.textContent = w; s.setAttribute("aria-hidden", "true"); rot.appendChild(s);
+    });
     var words = $$("span", rot), i = 0;
     var fit = function (el) { rot.style.width = el.getBoundingClientRect().width + "px"; };
     var fitNow = function () { fit(words[i]); };

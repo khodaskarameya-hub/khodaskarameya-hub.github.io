@@ -171,3 +171,37 @@
 .lb img { max-width: 96vw; max-height: 86vh; width: auto; border-radius: 10px; margin: 0 auto; }
 .lb-cap { color: #ddd; font-size: 14px; text-align: center; margin: 10px auto 0; max-width: 60em; }
 .lb-x { position: fixed; top: 16px; right: 20px; width: 40px; height: 40px; border-radius: 50%; border: 0; background: #fff; color: #111; font-size: 24px; line-height: 1; cursor: pointer; }
+
+/* 3-line summary (top of every study) */
+.tldr { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin: 0 0 30px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); overflow: hidden; }
+.tldr div { padding: 18px 20px; }
+.tldr div + div { border-left: 1px solid var(--line); }
+.tldr dt { font: 500 11px/1.2 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--mute); margin-bottom: 8px; }
+.tldr dd { margin: 0; font-size: 15.5px; line-height: 1.5; color: var(--ink); }
+@media (max-width: 760px) { .tldr { grid-template-columns: 1fr; } .tldr div + div { border-left: 0; border-top: 1px solid var(--line); } }
+
+/* Provenance tag under a block label: what is mine, what is extended, what is proposed */
+.src { display: inline-block; margin-top: 10px; font: 500 10.5px/1 var(--mono); letter-spacing: .04em; text-transform: none; padding: 5px 8px; border-radius: 5px; white-space: nowrap; }
+.src.s-work { background: #e3f4ea; color: #17643f; }
+.src.s-ext { background: #fff3d6; color: #7a5300; }
+.src.s-prop { background: var(--accent-soft); color: var(--accent-ink); }
+.blk > .blk-tag .src { display: block; width: max-content; }
+.src-key { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; margin: 14px 0 0; font-size: 13.5px; color: var(--mute); }
+.src-key .src { margin: 0; }
+
+/* Visual language (concept studies) */
+.vl-sw { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 10px 0 22px; }
+.sw { border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--surface); }
+.sw i { display: block; height: 92px; }
+.sw div { padding: 12px 14px; }
+.sw b { display: block; font-size: 14.5px; font-weight: 600; }
+.sw code { font: 500 12px/1.4 var(--mono); color: var(--mute); }
+.sw p { margin: 6px 0 0 !important; font-size: 13.5px !important; line-height: 1.45; }
+.vl-type { border: 1px solid var(--line); border-radius: 16px; background: var(--surface); margin: 10px 0 22px; overflow: hidden; }
+.vl-type > div { display: grid; grid-template-columns: minmax(0, 1fr) 220px; gap: 18px; align-items: center; padding: 20px 22px; }
+.vl-type > div + div { border-top: 1px solid var(--line); }
+.vl-type .spec-txt { color: var(--ink); line-height: 1.1; overflow-wrap: anywhere; }
+.vl-type .spec-meta b { display: block; font-size: 14.5px; font-weight: 600; }
+.vl-type .spec-meta span { display: block; font: 400 12px/1.5 var(--mono); color: var(--mute); }
+.vl-type .spec-meta p { margin: 6px 0 0 !important; font-size: 13.5px !important; }
+@media (max-width: 700px) { .vl-type > div { grid-template-columns: 1fr; gap: 10px; } }

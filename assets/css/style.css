@@ -237,9 +237,8 @@ em, .it { font-family: var(--serif); font-style: italic; font-weight: 400; }
 .co-rzp i { background: #0c2651; } .co-fk i { background: #2874f0; } .co-cx i { background: var(--ink); }
 .wk h3 { font: 400 clamp(28px, 3.2vw, 40px)/1.06 var(--serif); letter-spacing: -.015em; margin: 0 0 12px; }
 .wk p { margin: 0 0 18px; color: var(--ink-2); font-size: 16px; }
-.wk-stats { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 0 0 22px; padding: 14px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-.wk-stats div b { display: block; font: 400 26px/1.1 var(--serif); }
-.wk-stats div span { font-size: 12.5px; color: var(--mute); }
+.wk-own { margin: 0 0 22px !important; padding: 14px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); font-size: 15px !important; color: var(--ink) !important; }
+.wk-own .label { display: block; margin-bottom: 6px; }
 .wk-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 20px; padding: 0; list-style: none; }
 .wk-tags li { font-size: 12.5px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); color: var(--ink-2); }
 .wk-go { display: inline-flex; align-items: center; gap: 8px; font-weight: 500; font-size: 15px; }

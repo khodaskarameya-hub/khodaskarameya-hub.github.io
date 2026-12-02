@@ -19,18 +19,19 @@
 <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Fraunces:opsz,wght@9..144,600&amp;family=Public+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap">
 <link rel="stylesheet" href="../../assets/css/style.css">
 <link rel="stylesheet" href="../../assets/css/case.css">
 <script>document.documentElement.classList.replace('no-js', 'js');</script>
 <style>
-/* one-off: let grid columns shrink so wide tables scroll inside .tbl-wrap; keep the After tag compact; cap the phone pair height */
+/* one-off: let grid columns shrink so wide tables scroll inside .tbl-wrap; keep the After tag compact; cap the phone pair height; green border on the concept pill */
 .blk > div { min-width: 0; }
 .ba-pair { max-width: 820px; }
 .ba-pair .ba-tag.a { right: auto; }
+.pill.concept { border-color: #cbe2d7; }
 </style>
 </head>
-<body>
+<body style="--accent:#1d6b4f;--accent-ink:#0b3d2e;--accent-soft:#e6f1ec">
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="topbar">
@@ -58,19 +59,19 @@
     <div class="cs-kicker"><span class="pill concept">Concept project</span><span class="label">Fintech · Mobile banking</span></div>
     <h1>Card disputes that <em>explain</em> themselves</h1>
     <p class="cs-sum">A "Report a problem" button handles two different customers badly: people who don't recognise a legitimate charge, and people with a real problem who get a jargon form and "we'll be in touch". Clearcharge explains the charge first, routes real problems with five plain choices, and shows the dates the law already sets.</p>
+    <dl class="tldr">
+      <div><dt>Problem</dt><dd>Bank apps send every unfamiliar charge into one jargon-heavy dispute form, then promise only "we'll be in touch".</dd></div>
+      <div><dt>What I made</dt><dd>A self-initiated mobile flow: an explained charge, five plain triage choices, a drafted statement to review, and a dated status screen.</dd></div>
+      <div><dt>What it shows</dt><dd>How I turn rules into interface: Regulation E deadlines become dates on screen, and the AI stays easy to disagree with.</dd></div>
+    </dl>
     <dl class="cs-meta">
-      <div><dt>Role</dt><dd>Product designer (solo concept)</dd></div>
+      <div><dt>Role</dt><dd>Designer, solo self-initiated concept</dd></div>
       <div><dt>Type</dt><dd>Self-initiated concept</dd></div>
       <div><dt>Timeline</dt><dd>Self-paced</dd></div>
       <div><dt>Tools</dt><dd>Figma, FigJam</dd></div>
     </dl>
-    <div class="stats">
-      <div class="stat"><b>5</b><span>dispute-flow patterns reviewed against heuristics</span><small>Counted on this page</small></div>
-      <div class="stat"><b>4</b><span>legal deadlines turned into on-screen dates</span><small>Counted on this page</small></div>
-      <div class="stat"><b>5</b><span>AI failure modes designed for</span><small>Counted on this page</small></div>
-    </div>
     <figure class="cs-cover"><img src="../../assets/images/case-studies/clearcharge/kv.webp" width="2400" height="1500" alt="Three banking app screens: an activity list showing the merchant name above the raw card descriptor, a transaction explained by the assistant, and a dispute status screen with a temporary credit date" data-zoom></figure>
-    <p class="nda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.01"/></svg>Concept project. I didn't test this with customers. The bank, merchants and amounts are fictional, and this is a design study, not legal advice.</p>
+    <p class="nda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.01"/></svg>Concept project: not a real product or client. Clearcharge is fictional.</p>
   </div>
 </section>
 
@@ -89,33 +90,10 @@
 <div class="wrap">
 
   <section class="phase" id="discover" aria-labelledby="ph-discover">
-    <header class="phase-head"><div class="phase-num">Phase 01<b id="ph-discover">Discover</b></div><p>Read the rules and the guidelines, then review how dispute flows usually work.</p></header>
-    <div class="blk"><span class="blk-tag">Overview</span><div>
-      <h2>Long story short</h2>
-      <p>When people see a charge they don't understand, the bank app usually offers one path: "Report a problem." What follows is a form built around the bank's process, not the customer's question.</p>
-      <p>Two failures sit on either side of that button. Customers <strong>dispute legitimate charges</strong> because the statement name is unrecognisable. Customers with a <strong>real problem</strong> fill in a jargon-heavy form with no idea what happens next, or when. I designed one flow for both: explain first, then triage, draft and track.</p>
-    </div></div>
+    <header class="phase-head"><div class="phase-num">Phase 01<b id="ph-discover">Discover</b></div><p>Read the rules, then review how dispute flows usually work.</p></header>
     <div class="blk"><span class="blk-tag">Research</span><div>
       <h2>What a typical dispute flow gets wrong</h2>
-      <div class="research">
-        <div class="rs">
-          <div class="rs-h"><h3>Primary research</h3><span class="label">What I did</span></div>
-          <ul>
-            <li><b>Heuristic review</b><span>I walked through the common shape of in-app dispute flows against Nielsen's 10 heuristics. Generalised patterns, not one bank, and no participants.</span></li>
-            <li><b>Rules-to-UX mapping</b><span>Each Regulation E deadline written down as a promise the interface could show.</span></li>
-            <li><b>Test plan, not results</b><span>How I'd check it with customers is under Test. None of it has been run.</span></li>
-          </ul>
-        </div>
-        <div class="rs">
-          <div class="rs-h"><h3>Secondary research</h3><span class="label">What I read</span></div>
-          <ul>
-            <li><b><a href="https://www.consumerfinance.gov/rules-policy/regulations/1005/11/" target="_blank" rel="noopener">CFPB, Regulation E §1005.11</a></b><span>Debit errors: 60-day report window, 10 business days, provisional credit, 45 or 90 days, results within 3 business days.</span></li>
-            <li><b><a href="https://www.consumerfinance.gov/rules-policy/regulations/1026/13/" target="_blank" rel="noopener">CFPB, Regulation Z §1026.13</a></b><span>The credit card counterpart: acknowledge within 30 days, resolve within two billing cycles and no later than 90 days. Same pattern, different dates.</span></li>
-            <li><b><a href="https://www.microsoft.com/en-us/research/publication/guidelines-for-human-ai-interaction/" target="_blank" rel="noopener">Microsoft, Guidelines for Human-AI Interaction</a></b><span>The four guidelines the assistant is held to (G1, G8, G9, G11).</span></li>
-            <li><b><a href="https://pair.withgoogle.com/chapter/explainability-trust/" target="_blank" rel="noopener">Google PAIR, Explainability + Trust</a></b><span>Scale explanation to the stakes, and show the data sources so people know when to rely on their own judgement.</span></li>
-          </ul>
-        </div>
-      </div>
+      <p>I walked through the common shape of in-app dispute flows against Nielsen's 10 heuristics. These are generalised patterns, not one bank, and no participants were involved. I then read Regulation E §1005.11 for the debit deadlines and two sets of human-AI guidelines (see References).</p>
       <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Pattern today</th><th>Heuristic it breaks</th><th>Requirement for Clearcharge</th></tr></thead><tbody>
         <tr><td>Raw descriptor ("SQ *BLUESTN RSTR 8442") with no explanation</td><td>Match with the real world</td><td>Explain the charge first, with evidence</td></tr>
         <tr><td>One path for fraud and billing errors alike</td><td>Error prevention</td><td>Triage first; only fraud freezes the card</td></tr>
@@ -127,52 +105,53 @@
   </section>
 
   <section class="phase" id="define" aria-labelledby="ph-define">
-    <header class="phase-head"><div class="phase-num">Phase 02<b id="ph-define">Define</b></div><p>Here the regulation did most of the defining. The design job was to make it visible.</p></header>
+    <header class="phase-head"><div class="phase-num">Phase 02<b id="ph-define">Define</b></div><p>The regulation did most of the defining. The design job was to make it visible.</p></header>
     <div class="blk"><span class="blk-tag">Rules as UX</span><div class="wide">
-      <h2>The law already sets the timeline, so show it</h2>
-      <p>For debit cards, Regulation E's deadlines are promises the bank already has to keep. Most flows hide them. I treated each one as a piece of interface.</p>
-      <figure class="fig"><img src="../../assets/images/case-studies/clearcharge/timeline.webp" width="2400" height="1200" alt="Diagram: the Regulation E deadlines (60-day report window, notice received, 10 business days, 45 and 90 days) on a timeline, each matched with the customer-facing copy that shows it as a date" data-zoom loading="lazy"><figcaption><b>Rule to screen.</b> Dates assume a point-of-sale purchase reported Nov 4. The app only shows the deadlines that apply to this dispute.</figcaption></figure>
+      <h2>Regulation E deadlines, mapped to screen copy</h2>
+      <p>For debit cards, these deadlines are commitments the bank already has to keep, yet most flows hide them. I gave each one a line of customer-facing copy.</p>
+      <figure class="fig"><img src="../../assets/images/case-studies/clearcharge/timeline.webp" width="2400" height="1200" alt="Diagram: the Regulation E deadlines (60-day report window, notice received, 10 business days, 45 and 90 days) on a timeline, each matched with the customer-facing copy that shows it as a date" data-zoom loading="lazy"><figcaption>Dates assume a point-of-sale purchase reported Nov 4. The app only shows the deadlines that apply to this dispute.</figcaption></figure>
     </div></div>
     <div class="blk"><span class="blk-tag">AI principles</span><div>
       <h2>What the assistant is allowed to do</h2>
-      <p class="quote">How might we help people understand a charge without talking them out of their right to dispute it?</p>
       <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Behaviour</th><th>Allowed</th><th>Guideline</th></tr></thead><tbody>
         <tr><td>Say what a charge "probably" is, with evidence the customer can check</td><td><span class="chip ai">Assistant</span></td><td>G1 what it can do · G11 why</td></tr>
-        <tr><td>Draft the dispute statement from the customer's own answers</td><td><span class="chip ai">Assistant</span></td><td>G9 efficient correction</td></tr>
-        <tr><td>Read the amount from a receipt photo, shown for checking</td><td><span class="chip ai">Assistant</span></td><td>G9 efficient correction</td></tr>
+        <tr><td>Draft the dispute statement, or read a receipt amount, for the customer to check</td><td><span class="chip ai">Assistant</span></td><td>G9 efficient correction</td></tr>
         <tr><td>End the flow when the explanation solves it, in one tap</td><td><span class="chip ai">Assistant</span></td><td>G8 efficient dismissal</td></tr>
-        <tr><td>Decide whether a charge is fraud, or whether a dispute is allowed</td><td><span class="chip no">Never</span></td><td>A legal right, not a prediction</td></tr>
-        <tr><td>Send anything before the customer has read it</td><td><span class="chip no">Never</span></td><td>The customer signs off</td></tr>
+        <tr><td>Decide whether a charge is fraud or a dispute is allowed, or send anything unread</td><td><span class="chip no">Never</span></td><td>A legal right; the customer signs off</td></tr>
       </tbody></table></div>
-    </div></div>
-    <div class="blk"><span class="blk-tag">Trade-offs</span><div>
-      <h2>Three choices, and what I gave up</h2>
-      <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Decision</th><th>Chose</th><th>Gave up</th></tr></thead><tbody>
-        <tr><td>Explanation before the dispute, or instead of it?</td><td><span class="chip ok">Chosen</span> Explain first, with "I recognize it now" and "Something's wrong" as equal buttons</td><td>Some customers will dispute anyway. That's their right, and triage makes those disputes better-formed.</td></tr>
-        <tr><td>How customers describe the problem</td><td><span class="chip ok">Chosen</span> Five plain choices, each stating its consequence</td><td>Five options won't fit every case. Testing would show which "other" cases need their own path.</td></tr>
-        <tr><td>What the status screen leads with</td><td><span class="chip ok">Chosen</span> When the money comes back: "$30.00 back by Nov 18"</td><td>Dates create accountability. If the bank misses one, the customer will notice, which is the point.</td></tr>
-      </tbody></table></div>
+      <p>The explanation comes before the dispute and never replaces it. "I recognize it now" and "Something's wrong" are equal buttons, so some people will still dispute charges that turn out to be theirs. That is their right, and the triage step makes those disputes better formed.</p>
     </div></div>
   </section>
 
   <section class="phase" id="design" aria-labelledby="ph-design">
     <header class="phase-head"><div class="phase-num">Phase 03<b id="ph-design">Design</b></div><p>Four screens: explain, triage, review, track.</p></header>
     <div class="blk"><span class="blk-tag">Before → after</span><div class="wide">
-      <h2>From "what is this?" to a dated promise</h2>
+      <h2>The dispute form, before and after</h2>
       <div class="ba-pair">
         <figure><img src="../../assets/images/case-studies/clearcharge/before.webp" width="1040" height="1920" alt="Before: a generic dispute form with the raw card descriptor, a reason-code dropdown, chargeback types, an empty description box and 'We'll be in touch'" data-zoom loading="lazy"><span class="ba-tag b">Before</span></figure>
         <figure><img src="../../assets/images/case-studies/clearcharge/after.webp" width="1040" height="1920" alt="After: the Clearcharge review screen with the merchant identified, the disputed $30.00 worked out, a drafted statement and a dated 'what happens next' timeline" data-zoom loading="lazy"><span class="ba-tag a">After</span></figure>
       </div>
-      <p class="ba-cap">Left: a typical "raise a dispute" form, recreated as a generalised pattern. Right: the same wrong-amount case in Clearcharge. The merchant is named, the math is done, the statement is drafted and editable, and every step has a date.</p>
-      <figure class="fig"><img src="../../assets/images/case-studies/clearcharge/screens.webp" width="2400" height="1500" alt="Two screens: the transaction explanation with evidence and two equal buttons, and the five-option triage showing the consequence of each choice" data-zoom loading="lazy"><figcaption><b>Explain, then triage.</b> The explanation is hedged and shows its sources. Each triage option says what happens to the card before the customer picks it.</figcaption></figure>
+      <p class="ba-cap">Left: a typical "raise a dispute" form, recreated as a generalised pattern. Right: the same wrong-amount case in Clearcharge. The merchant is named, the maths is done, the statement is drafted and editable, and every step has a date.</p>
+      <figure class="fig"><img src="../../assets/images/case-studies/clearcharge/screens.webp" width="2400" height="1500" alt="Two screens: the transaction explanation with evidence and two equal buttons, and the five-option triage showing the consequence of each choice" data-zoom loading="lazy"><figcaption>The explanation is hedged and shows its sources. Each triage option says what happens to the card before the customer picks it.</figcaption></figure>
     </div></div>
-    <div class="blk"><span class="blk-tag">Visual language</span><div>
-      <h2>A look that does a job</h2>
-      <p>Money needs calm. I kept the forest green from my first version but dropped the dark gradients and violet glow for a plain, bank-like surface.</p>
-      <div class="cards">
-        <div class="card"><span class="label">Forest #0b3d2e</span><h4>The bank and its promises</h4><p>Primary actions and every date the bank commits to.</p></div>
-        <div class="card"><span class="label">Indigo #423b8f</span><h4>AI-written content only</h4><p>A small label on anything the assistant generated, so its words never pass for facts.</p></div>
-        <div class="card"><span class="label">Monospace</span><h4>The raw descriptor</h4><p>Kept visible and set in mono, so it matches the statement.</p></div>
+    <div class="blk"><span class="blk-tag">Visual language</span><div class="wide">
+      <h2>Colour and type for a worried cardholder</h2>
+      <p>Someone looking at a charge they don't recognise is already anxious about money. I wanted the screens to read like a calm letter from a careful bank: soft off-white space, one deep green for everything the bank commits to, and colour only where it means something.</p>
+      <div class="vl-sw">
+        <div class="sw"><i style="background:#0b3d2e"></i><div><b>Pine</b><code>#0B3D2E</code><p>Primary buttons and every date the bank commits to. White on Pine is 12.2:1.</p></div></div>
+        <div class="sw"><i style="background:#0e1a16"></i><div><b>Night Moss</b><code>#0E1A16</code><p>Body text. Near-black with a hint of green so it sits with Pine. 16.4:1 on Mist.</p></div></div>
+        <div class="sw"><i style="background:#f4f6f5;box-shadow:inset 0 -1px 0 #e2e2dc"></i><div><b>Mist</b><code>#F4F6F5</code><p>Screen background. Softer than pure white, so the white cards on top feel like paper.</p></div></div>
+        <div class="sw"><i style="background:#e6f1ec;box-shadow:inset 0 -1px 0 #e2e2dc"></i><div><b>Sage Wash</b><code>#E6F1EC</code><p>Only behind the temporary-credit message, the good news. Pine on it is 10.6:1.</p></div></div>
+        <div class="sw"><i style="background:#5c6b65"></i><div><b>Lichen</b><code>#5C6B65</code><p>Helper text and posting dates. 5.2:1 on Mist and 5.6:1 on white, so it stays AA.</p></div></div>
+        <div class="sw"><i style="background:#423b8f"></i><div><b>Quiet Indigo</b><code>#423B8F</code><p>Only for AI-written content, so the assistant's words never pass for the bank's facts. 9.3:1 on white.</p></div></div>
+      </div>
+      <div class="vl-type">
+        <div><div class="spec-txt" style="font:600 40px/1.1 'Fraunces',Georgia,serif;letter-spacing:-.01em">We're looking into your $30.00 dispute</div>
+             <div class="spec-meta"><b>Fraunces · Display</b><span>600 / 24–38 px / −1%</span><p>Why: a soft serif for screen titles and the big amount. It reads as if a person wrote it, which takes the edge off a stressful moment.</p></div></div>
+        <div><div class="spec-txt" style="font:500 20px/1.45 'Public Sans',system-ui,sans-serif;font-variant-numeric:tabular-nums">You'll get $30.00 back as a temporary credit by Nov 18 while we finish.</div>
+             <div class="spec-meta"><b>Public Sans · Body</b><span>400–600 / 13.5–16.5 px / tabular figures</span><p>Why: made for US government services, plain and very legible. Tabular figures keep amounts aligned in the activity list.</p></div></div>
+        <div><div class="spec-txt" style="font:500 18px/1.5 'IBM Plex Mono',ui-monospace,monospace">SQ *BLUESTN RSTR 8442 NY · By Nov 18</div>
+             <div class="spec-meta"><b>IBM Plex Mono · Data</b><span>500 / 12–13 px</span><p>Why: the raw descriptor matches the paper statement character for character, and the timeline dates read as fixed commitments.</p></div></div>
       </div>
     </div></div>
   </section>
@@ -180,42 +159,30 @@
   <section class="phase" id="test" aria-labelledby="ph-test">
     <header class="phase-head"><div class="phase-num">Phase 04<b id="ph-test">Test</b></div><p>Not run yet. How the AI fails safely, and how I'd check the flow.</p></header>
     <div class="blk"><span class="blk-tag">Failure modes</span><div>
-      <h2>Designing for when the AI is wrong</h2>
+      <h2>When the AI is wrong, and how I'd test for it</h2>
       <div class="tbl-wrap"><table class="tbl"><thead><tr><th>If the AI…</th><th>Risk</th><th>What the interface does</th></tr></thead><tbody>
-        <tr><td>Names the wrong merchant</td><td>A real fraud claim is dropped</td><td>Hedged, evidence-led copy; "Something's wrong" stays equal</td></tr>
-        <tr><td>Can't identify the merchant</td><td>A confident-sounding guess</td><td>"We don't recognize this merchant", then straight to the choices</td></tr>
-        <tr><td>Misreads the receipt</td><td>The wrong amount is disputed</td><td>The amount is shown next to the photo and can be typed over</td></tr>
+        <tr><td>Names the wrong merchant, or can't name one</td><td>A real fraud claim is dropped</td><td>Hedged, evidence-led copy; no guess when unsure; "Something's wrong" stays equal</td></tr>
+        <tr><td>Misreads the receipt</td><td>The wrong amount is disputed</td><td>The amount sits next to the photo and can be typed over</td></tr>
         <tr><td>Overstates the claim in the draft</td><td>The customer signs something untrue</td><td>Drafts only from facts they entered; can't be sent unread</td></tr>
         <tr><td>Reassures on real fraud</td><td>Calm where there should be alarm</td><td>Risk signals (new device, unusual location) switch to the security path</td></tr>
       </tbody></table></div>
-    </div></div>
-    <div class="blk"><span class="blk-tag">Validation plan</span><div>
-      <h2>How I'd test it</h2>
-      <ul>
-        <li><strong>Does the explanation help?</strong> Unmoderated test of 8 charges, half familiar, with and without explanations. Keep going if more people correctly say "that's mine" with no rise in missed fraud.</li>
-        <li><strong>Do people over-trust it?</strong> The same test with a few planted wrong explanations. Most should be challenged, not accepted.</li>
-        <li><strong>Do the five choices work?</strong> Scenario cards: pick the closest option. Aim for 85% on the intended path.</li>
-        <li><strong>Do people feel informed?</strong> Moderated walkthrough with people who have disputed before: can they say when they'll get money back without looking?</li>
-      </ul>
+      <p>To check it, I'd run an unmoderated test of familiar and unfamiliar charges with and without explanations, including a few planted wrong ones, to see whether people correctly say "that's mine" and still challenge a bad explanation. A walkthrough with people who have disputed before would check whether they can say when they'll get money back without looking.</p>
     </div></div>
   </section>
 
   <section class="phase" id="deliver" aria-labelledby="ph-deliver">
-    <header class="phase-head"><div class="phase-num">Phase 05<b id="ph-deliver">Deliver</b></div><p>Targets, not results: what a launch would be judged on.</p></header>
-    <div class="blk"><span class="blk-tag">Metrics</span><div class="wide">
-      <h2>What I'd measure after launch</h2>
-      <div class="metrics">
-        <div class="metric"><span class="kind target">Target</span><b>Up</b><h4>"What is this?" moments resolved correctly</h4><p>Explanation views that end in "I recognize it" with no later dispute, or in a dispute that's upheld. Rewards clarity both ways, not fewer disputes.</p></div>
-        <div class="metric"><span class="kind target">Target</span><b>≥ 85%</b><h4>Disputes filed in the right category</h4><p>Share the operations team doesn't re-categorise, read from case records. A wrong category can freeze a card for nothing.</p></div>
-        <div class="metric"><span class="kind target">Target</span><b>100%</b><h4>Promised dates met</h4><p>Disputes answered or provisionally credited by the date the app showed. The screen is only honest if this holds.</p></div>
-        <div class="metric"><span class="kind target">Target</span><b>No rise</b><h4>Fraud reported after an explanation</h4><p>Guardrail: fraud reports within 30 days on charges the assistant explained. A rise means it's talking people out of real claims.</p></div>
-      </div>
+    <header class="phase-head"><div class="phase-num">Phase 05<b id="ph-deliver">Deliver</b></div><p>What a launch would be judged on, and what I took from the project.</p></header>
+    <div class="blk"><span class="blk-tag">Measuring it</span><div>
+      <h2>How I'd know it worked</h2>
+      <ul>
+        <li>Disputes filed in the right category, read from how often the operations team re-categorises a case. A wrong category can freeze a card for nothing.</li>
+        <li>Promised dates met: disputes answered or provisionally credited by the date the app showed. The status screen is only honest if this holds.</li>
+        <li>Fraud reported after an explanation, as a guardrail. If it rises, the assistant is talking people out of real claims, which is why "fewer disputes" isn't the goal.</li>
+      </ul>
     </div></div>
     <div class="blk"><span class="blk-tag">Reflection</span><div>
-      <h2>What this project taught me</h2>
-      <p><strong>Regulation is a design brief.</strong> Rules usually show up as fine print. Here, the deadlines became the most reassuring part of the interface.</p>
-      <p><strong>An AI should be easy to disagree with.</strong> The test for every screen: if the AI is wrong here, can the customer tell, and is it one tap to say so?</p>
-      <p><strong>The metric shapes the AI.</strong> Measuring "fewer disputes" would reward talking people out of their rights, so picking the target was an ethical choice.</p>
+      <h2>What I'd take into the next project</h2>
+      <p>Rules usually end up as fine print. Here the legal deadlines became the most reassuring part of the interface, and I'd look for that in any regulated flow. I also checked every AI screen with one question: if the assistant is wrong here, can the customer tell, and is it one tap to say so?</p>
     </div></div>
     <div class="blk"><span class="blk-tag">Sources</span><div>
       <h2>References</h2>

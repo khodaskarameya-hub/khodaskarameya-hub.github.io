@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Checkout, audited for everyone | Ameya Khodaskar</title>
-<meta name="description" content="Concept project: a WCAG 2.2 AA audit of a typical web checkout, run as an AI-assisted workflow where every finding is verified by hand, and a redesign of the three moments where people get stuck.">
+<title>Checkout, designed for everyone | Ameya Khodaskar</title>
+<meta name="description" content="Concept project: a pattern study of accessibility failures common on web checkouts, rebuilt as a fictional store, checked against WCAG 2.2 AA and redesigned at the three moments where people get stuck.">
 <meta name="author" content="Ameya Khodaskar">
 <meta name="theme-color" content="#f5f5f1">
 <link rel="canonical" href="https://ameyakhodaskar.com/case-studies/checkout-accessibility-audit/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Ameya Khodaskar">
-<meta property="og:title" content="Checkout, audited for everyone | Ameya Khodaskar">
-<meta property="og:description" content="Concept project: a WCAG 2.2 AA audit of a typical web checkout, run as an AI-assisted workflow where every finding is verified by hand, and a redesign of the three moments where people get stuck.">
+<meta property="og:title" content="Checkout, designed for everyone | Ameya Khodaskar">
+<meta property="og:description" content="Concept project: a pattern study of accessibility failures common on web checkouts, rebuilt as a fictional store, checked against WCAG 2.2 AA and redesigned at the three moments where people get stuck.">
 <meta property="og:url" content="https://ameyakhodaskar.com/case-studies/checkout-accessibility-audit/">
 <meta property="og:image" content="https://ameyakhodaskar.com/assets/images/case-studies/checkout-accessibility-audit/kv.webp">
 <meta name="twitter:card" content="summary_large_image">
@@ -19,12 +19,12 @@
 <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&amp;family=Atkinson+Hyperlegible+Next:wght@400;500;600&amp;family=Atkinson+Hyperlegible+Mono:wght@400;500&amp;display=swap">
 <link rel="stylesheet" href="../../assets/css/style.css">
 <link rel="stylesheet" href="../../assets/css/case.css">
 <script>document.documentElement.classList.replace('no-js', 'js');</script>
 </head>
-<body>
+<body style="--accent:#4b3f9e;--accent-ink:#3f3489;--accent-soft:#eeecf8">
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="topbar">
@@ -48,27 +48,26 @@
 <main id="main">
 <section class="cs-hero">
   <div class="wrap">
-    <div class="crumbs"><a href="../../#work">Case studies</a><span>/</span><span>Checkout, audited for everyone</span></div>
+    <div class="crumbs"><a href="../../#work">Case studies</a><span>/</span><span>Checkout, designed for everyone</span></div>
     <div class="cs-kicker">
       <span class="pill concept">Concept project</span>
-      <span class="label">Accessibility · Web checkout</span>
+      <span class="label">Accessibility · WCAG 2.2</span>
     </div>
-    <h1>Checkout, audited for <em>everyone</em></h1>
-    <p class="cs-sum">A WCAG 2.2 AA audit of a typical web checkout, and a redesign of the three moments where people get stuck: entering an address, recovering from a payment error, and verifying a code. I used AI to speed up the paperwork of the audit. Every finding, severity and fix was checked by hand with a keyboard and screen readers.</p>
+    <h1>Checkout, designed for <em>everyone</em></h1>
+    <p class="cs-sum">A pattern study. I rebuilt accessibility failures that are common on public web checkouts as one fictional store, Larkspur, checked them against WCAG 2.2 AA, and redesigned the three moments where people get stuck: entering an address, recovering from a payment error, and verifying a code.</p>
+    <dl class="tldr">
+      <div><dt>Problem</dt><dd>Checkouts often fail people who use a keyboard, a screen reader or zoom, at the exact moment they try to pay.</dd></div>
+      <div><dt>What I made</dt><dd>A composite checkout built from common failure patterns, a WCAG 2.2 review of it, and a redesign of address, payment errors and verification.</dd></div>
+      <div><dt>What it shows</dt><dd>How I find accessibility problems, rate them by cost to the customer, and specify fixes, including what a screen reader should say.</dd></div>
+    </dl>
     <dl class="cs-meta">
-      <div><dt>Role</dt><dd>Product designer (solo concept)</dd></div>
-      <div><dt>Type</dt><dd>Self-initiated audit + redesign</dd></div>
-      <div><dt>Timeline</dt><dd>3 weeks</dd></div>
+      <div><dt>Role</dt><dd>Designer, solo concept</dd></div>
+      <div><dt>Type</dt><dd>Self-initiated pattern study + redesign</dd></div>
+      <div><dt>Standard</dt><dd>WCAG 2.2 AA</dd></div>
       <div><dt>Tools</dt><dd>Figma, axe DevTools, NVDA, VoiceOver, an LLM for drafts</dd></div>
     </dl>
-    <div class="stats">
-      <div class="stat"><b>18</b><span>findings, each mapped to a criterion</span><small>3 blocker · 8 high · 7 medium</small></div>
-      <div class="stat"><b>4</b><span>audit passes</span><small>Scan, keyboard, screen reader, visual + touch</small></div>
-      <div class="stat"><b>6</b><span>workflow steps, 4 of them human</span><small>The model drafts, I decide</small></div>
-      <div class="stat"><b>3</b><span>moments redesigned</span><small>Address, payment errors, verification</small></div>
-    </div>
-    <figure class="cs-cover"><img src="../../assets/images/case-studies/checkout-accessibility-audit/kv.webp" width="2400" height="1500" alt="Redesigned Larkspur payment step with an error summary in focus and inline error messages, next to an audit log listing checkout findings with WCAG criteria and severity" data-zoom></figure>
-    <p class="nda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Concept project. This audits a common checkout pattern, not a real store: I built the "before" screens to reproduce problems often seen on live checkouts. "Larkspur" and all data are fictional, and the redesign has not been tested with disabled users yet.</p>
+    <figure class="cs-cover"><img src="../../assets/images/case-studies/checkout-accessibility-audit/kv.webp" width="2400" height="1500" alt="Redesigned Larkspur payment step with an error summary in focus and inline error messages, next to a findings log listing checkout patterns with WCAG criteria and severity" data-zoom></figure>
+    <p class="nda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Concept project: not a real product or client. Larkspur is fictional.</p>
   </div>
 </section>
 
@@ -89,67 +88,42 @@
   <section class="phase" id="discover" aria-labelledby="ph-discover">
     <header class="phase-head">
       <div class="phase-num">Phase 01<b id="ph-discover">Discover</b></div>
-      <p>Find every barrier in the checkout, with a method that's fast but never lets a tool or a model have the last word.</p>
+      <p>Pick failure patterns that are known to be common, build them into one checkout, and review it properly.</p>
     </header>
 
     <div class="blk">
-      <span class="blk-tag">Overview</span>
+      <span class="blk-tag">Why a composite</span>
       <div>
-        <h2>Long story short</h2>
-        <p>Checkout is where accessibility stops being a nice-to-have: if someone can't finish it, they can't buy. A typical checkout can look clean and still block people with <strong>placeholder-only labels</strong>, a <strong>custom dropdown the keyboard can't open</strong>, <strong>errors shown only in red</strong>, and a verification step that <strong>blocks pasting</strong> and adds a <strong>distorted-text CAPTCHA</strong>.</p>
-        <p>I audited three checkout screens against WCAG 2.2 AA, rated 18 findings by what they cost the customer, and redesigned shipping, payment errors and verification, with focus order and screen reader announcements written into the spec.</p>
+        <h2>A fictional store built from real patterns</h2>
+        <p>Larkspur is a composite, not a real site: its "before" screens combine failures that public sources describe as common. The <a href="https://webaim.org/projects/million/" target="_blank" rel="noopener">WebAIM Million</a> lists low-contrast text and missing form labels among the most frequently detected failures on home pages. W3C's guidance on 3.3.8 Accessible Authentication names blocked paste and puzzle CAPTCHAs directly.</p>
+        <p>So the findings describe patterns, not any real store. What the study shows is method.</p>
       </div>
     </div>
 
     <div class="blk">
-      <span class="blk-tag">Method · AI workflow</span>
+      <span class="blk-tag">Method</span>
       <div class="wide">
-        <h2>Four passes, because no single tool finds everything</h2>
-        <p>Automated checkers only catch part of what WCAG covers, so the audit pairs one automated pass with three manual ones: <strong>keyboard only</strong>, <strong>screen reader</strong> (NVDA with Firefox, VoiceOver with Safari) and <strong>visual and touch</strong> (contrast from the actual colours, 200% and 400% zoom, target sizes, paste and password managers). An LLM sat between those passes to cut the clerical work. This is exactly where it was used:</p>
+        <h2>How I ran this study: one scan, three manual passes</h2>
+        <p>Automated checkers catch only part of WCAG, so one axe scan was followed by three manual passes: <strong>keyboard only</strong>, <strong>screen reader</strong> (NVDA with Firefox, VoiceOver with Safari) and <strong>visual and touch</strong> (contrast, 200% and 400% zoom, target sizes, paste). Of the six steps, one is a tool, two are a model drafting, and three are done by hand:</p>
         <div class="flow" style="--n:6">
-          <div><span class="label">Step 1 · Tool</span><h4>Scan every state</h4><p>axe DevTools on each checkout step, including error and loading states a single page load never shows.</p><span class="chip">axe DevTools</span></div>
-          <div><span class="label">Step 2 · Model</span><h4>Group and map</h4><p>The model merges duplicate scan results and drafts the WCAG 2.2 success criterion for each one.</p><span class="chip ai">LLM · draft</span></div>
-          <div><span class="label">Step 3 · Human</span><h4>Verify by hand</h4><p>I reproduce every finding with keyboard, NVDA, VoiceOver and zoom, and check each mapping against W3C's Understanding docs.</p><span class="chip ok">Manual check</span></div>
-          <div><span class="label">Step 4 · Human</span><h4>Rate severity</h4><p>Blocker, high or medium, judged by what it costs the customer, not by the tool's impact label.</p><span class="chip ok">My call</span></div>
-          <div><span class="label">Step 5 · Model</span><h4>Draft fix copy</h4><p>First drafts of accessible names, error messages and alt text from the finding and the field.</p><span class="chip ai">LLM · draft</span></div>
-          <div><span class="label">Step 6 · Human</span><h4>Edit and re-test</h4><p>I rewrite the copy in plain language and listen to it again with a screen reader before it goes into the spec.</p><span class="chip ok">AT-tested</span></div>
+          <div><span class="label">Step 1 · Tool</span><h4>Scan every state</h4><p>axe DevTools on each step, including error and loading states.</p><span class="chip">axe DevTools</span></div>
+          <div><span class="label">Step 2 · Model</span><h4>Group and map</h4><p>Merge duplicates and draft a WCAG criterion for each.</p><span class="chip ai">LLM · draft</span></div>
+          <div><span class="label">Step 3 · Human</span><h4>Verify by hand</h4><p>Reproduce each finding with keyboard, screen readers and zoom; check the mapping against W3C's docs.</p><span class="chip ok">Manual check</span></div>
+          <div><span class="label">Step 4 · Human</span><h4>Rate severity</h4><p>Blocker, high or medium, by what it costs the customer.</p><span class="chip ok">My call</span></div>
+          <div><span class="label">Step 5 · Model</span><h4>Draft fix copy</h4><p>First drafts of accessible names and error messages.</p><span class="chip ai">LLM · draft</span></div>
+          <div><span class="label">Step 6 · Human</span><h4>Edit and re-test</h4><p>Rewrite the copy in plain language and listen to it with a screen reader.</p><span class="chip ok">AT-tested</span></div>
         </div>
-        <p class="note"><b>What the model was never trusted with:</b> severity, pass/fail verdicts, and any claim that a screen is "accessible". Its output is a draft, never a verdict. Findings it suggested that I couldn't reproduce were dropped; issues it never saw, like focus hidden under a sticky bar or a CAPTCHA that tests memory, came from the manual passes. It only saw markup, scan output and fictional data.</p>
+        <p class="note">The model never decided severity or pass/fail, and suggestions I couldn't reproduce were dropped. Focus hidden under the sticky bar only showed up in the manual passes.</p>
       </div>
     </div>
 
-    <div class="blk">
-      <span class="blk-tag">Research</span>
-      <div>
-        <h2>What the audit stood on</h2>
-        <div class="research">
-          <div class="rs">
-            <div class="rs-h"><h3>Primary research</h3><span class="label">What I did</span></div>
-            <ul>
-              <li><b>Expert audit of three checkout screens</b><span>My own evaluation of the reproduced shipping, payment and verification screens and their intended markup, using the four passes above. No participants; these are an auditor's findings, not user results.</span></li>
-              <li><b>Screen reader transcripts</b><span>What NVDA and VoiceOver actually announce for every field, error and status change, written down word for word.</span></li>
-              <li><b>Contrast and target measurements</b><span>Ratios calculated with the WCAG luminance formula from the hex values on screen; targets measured in CSS pixels.</span></li>
-            </ul>
-          </div>
-          <div class="rs">
-            <div class="rs-h"><h3>Secondary research</h3><span class="label">What I read</span></div>
-            <ul>
-              <li><b><a href="https://www.w3.org/TR/WCAG22/" target="_blank" rel="noopener">W3C, WCAG 2.2</a></b><span>The standard every finding maps to, including the new 2.4.11, 2.5.8, 3.3.7 and 3.3.8.</span></li>
-              <li><b><a href="https://www.w3.org/WAI/ARIA/apg/" target="_blank" rel="noopener">W3C, ARIA Authoring Practices Guide</a></b><span>Expected keyboard behaviour for custom widgets, which showed why the div "dropdown" should become a native select.</span></li>
-              <li><b><a href="https://baymard.com/research/checkout-usability" target="_blank" rel="noopener">Baymard Institute, checkout usability research</a></b><span>Field labels, autofill and validation-error recovery as checkout problems for every shopper, not only disabled ones.</span></li>
-              <li><b><a href="https://webaim.org/projects/million/" target="_blank" rel="noopener">WebAIM Million</a></b><span>Low-contrast text and missing form labels are among the most common detected failures, so they were the first things to check.</span></li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </div>
   </section>
 
   <section class="phase" id="define" aria-labelledby="ph-define">
-    <header class="phase-head"><div class="phase-num">Phase 02<b id="ph-define">Define</b></div><p>Turn a list of criteria into a list of costs, then into one problem worth solving.</p></header>
+    <header class="phase-head"><div class="phase-num">Phase 02<b id="ph-define">Define</b></div><p>Rate each pattern by what it costs the customer, then group them by moment.</p></header>
     <div class="blk"><span class="blk-tag">Findings</span><div class="wide">
-      <h2>18 findings, rated by what they cost the customer</h2>
-      <p><strong>Blocker:</strong> someone can't complete checkout. <strong>High:</strong> they can, with serious effort or risk of error. <strong>Medium:</strong> it's harder than it should be. The ten with the highest cost:</p>
+      <h2>18 patterns, rated by cost to the customer</h2>
+      <p><strong>Blocker:</strong> someone can't complete checkout. <strong>High:</strong> they can, with serious effort or risk of error. <strong>Medium:</strong> harder than it should be. The ten most costly:</p>
       <div class="tbl-wrap"><table class="tbl">
         <thead><tr><th>#</th><th>What's wrong</th><th>WCAG 2.2</th><th>Severity</th></tr></thead>
         <tbody>
@@ -166,33 +140,49 @@
         </tbody>
       </table></div>
       <p class="ba-cap">The other eight: low-contrast borders, links, button and "Resend"; a 14px custom checkbox; no <code>autocomplete</code> tokens; an expiry error with no suggestion; six unlabelled code boxes.</p>
-    </div></div>
-    <div class="blk"><span class="blk-tag">Problem</span><div>
-      <h2>Not "pass the scan", but "finish the purchase"</h2>
-      <p>Fixing each row one at a time would pass a checker and still leave a clumsy checkout. Grouped by the moment they happen, the findings tell one story: people lose their place (labels, focus), can't recover from mistakes (errors), and get stopped at the door (verification).</p>
-      <p class="quote">How might we let anyone, using any input or assistive technology, get from bag to paid without losing their place, their data or their nerve?</p>
+      <p>Grouped by when they happen, the rows fall into three moments: people lose their place (labels, focus), can't recover from mistakes (errors), and get stopped at the last step (verification). I designed for those moments instead of ticking off rows.</p>
     </div></div>
   </section>
 
   <section class="phase" id="design" aria-labelledby="ph-design">
-    <header class="phase-head"><div class="phase-num">Phase 03<b id="ph-design">Design</b></div><p>Redesign the moments, not the rows: native controls first, then words, then focus.</p></header>
+    <header class="phase-head"><div class="phase-num">Phase 03<b id="ph-design">Design</b></div><p>Native controls first, then words, then focus. And a look that suits the store.</p></header>
+    <div class="blk"><span class="blk-tag">Visual language</span><div class="wide">
+      <h2>A calm shop that reads clearly</h2>
+      <p>Larkspur sells kettles, teapots and stoneware mugs to people who care about a slow morning cup. I kept the look cool and quiet: ink text on white, a pale mist for the order summary, and one deep lagoon teal for the action that matters. Interactive things (links, the focus ring, spec markers) get their own violet, named after the flower, so focus never looks like "selected" or "pay". Every pair below was checked with the WCAG contrast formula.</p>
+      <div class="vl-sw">
+        <div class="sw"><i style="background:#1f2233"></i><div><b>Ink</b><code>#1F2233</code><p>Body text and headings. 15.7:1 on white, 13.8:1 on Mist (AAA).</p></div></div>
+        <div class="sw"><i style="background:#eff0f6"></i><div><b>Mist</b><code>#EFF0F6</code><p>Order summary and page tint. Separates panels without borders doing all the work.</p></div></div>
+        <div class="sw"><i style="background:#0e5e66"></i><div><b>Lagoon</b><code>#0E5E66</code><p>Pay and Continue, checked boxes. White on Lagoon 7.5:1 (AAA).</p></div></div>
+        <div class="sw"><i style="background:#4b3f9e"></i><div><b>Larkspur</b><code>#4B3F9E</code><p>Wordmark, links, focus ring, markers. 8.4:1 on white, 7.4:1 on Mist (AAA).</p></div></div>
+        <div class="sw"><i style="background:#a61b3f"></i><div><b>Raspberry</b><code>#A61B3F</code><p>Error borders, 7.4:1 on white. Error text uses a darker #8C1734 at 9.2:1.</p></div></div>
+        <div class="sw"><i style="background:#575b6e"></i><div><b>Slate</b><code>#575B6E</code><p>Hints and secondary text. 6.7:1 on white, 5.9:1 on Mist (AA).</p></div></div>
+      </div>
+      <div class="vl-type">
+        <div><div class="spec-txt" style="font:600 44px/1.05 'Bricolage Grotesque',sans-serif;color:#1f2233;letter-spacing:-.01em">Confirm it’s you</div>
+             <div class="spec-meta"><b>Bricolage Grotesque · Display</b><span>600–700 / 21–23 px on screens</span><p>Why: a grotesque with a bit of hand-made quirk, so the wordmark and page titles feel like an independent shop.</p></div></div>
+        <div><div class="spec-txt" style="font:500 22px/1.35 'Atkinson Hyperlegible Next',sans-serif;color:#1f2233">Visa cards have 16 digits; you entered 15.</div>
+             <div class="spec-meta"><b>Atkinson Hyperlegible Next · Body and UI</b><span>400–600 / 12–14 px</span><p>Why: designed by the Braille Institute for low-vision readers. Letters like I, l and 1 or 0 and O are drawn to be told apart, which matters for card numbers and codes in an accessibility study.</p></div></div>
+        <div><div class="spec-txt" style="font:400 19px/1.4 'Atkinson Hyperlegible Mono',monospace;color:#3c3f52">“State, combo box, Ohio, collapsed”</div>
+             <div class="spec-meta"><b>Atkinson Hyperlegible Mono · Spec layer</b><span>400–500 / 10.5–11 px</span><p>Why: the same legibility in monospace, used only for the review's own layer (finding IDs, announcements) so it never reads as store UI.</p></div></div>
+      </div>
+    </div></div>
     <div class="blk"><span class="blk-tag">Before → after</span><div class="wide">
-      <h2>Three moments, audited and redesigned</h2>
-      <p><strong>Moment 2, payment errors,</strong> is where an inaccessible checkout loses people. Same card, same two mistakes, before and after:</p>
+      <h2>The payment step, before and after</h2>
+      <p>Same card, same two mistakes. Payment errors are where an inaccessible checkout loses people:</p>
       <div class="ba">
-        <img src="../../assets/images/case-studies/checkout-accessibility-audit/before-1.webp" width="2400" height="1500" alt="Before: Larkspur payment step with a disappearing red toast, red-border-only errors, placeholder-only labels, billing address to retype, no focus ring and a grey Pay button, with seven numbered audit markers and a legend">
-        <div class="ba-after"><img src="../../assets/images/case-studies/checkout-accessibility-audit/after-1.webp" width="2400" height="1500" alt="After: the same payment step with a focused error summary linking to two fields, visible labels, inline messages with icons that suggest the fix, billing reused from shipping and a high-contrast Pay button"></div>
+        <img src="../../assets/images/case-studies/checkout-accessibility-audit/before-1.webp" width="2400" height="1500" alt="Before: Larkspur payment step with a disappearing red toast, red-border-only errors, placeholder-only labels, billing address to retype, no focus ring and a grey Pay button, with seven numbered markers and a legend">
+        <div class="ba-after"><img src="../../assets/images/case-studies/checkout-accessibility-audit/after-1.webp" width="2400" height="1500" alt="After: the same payment step with a focused error summary linking to two fields, visible labels, inline messages with icons that suggest the fix, billing reused from shipping and a dark teal Pay button"></div>
         <input type="range" min="0" max="100" value="50" aria-label="Drag to compare before and after">
         <div class="ba-line"></div>
         <span class="ba-tag b">Before</span><span class="ba-tag a">After</span>
       </div>
-      <p class="ba-cap">Drag to compare. Recreated pattern; markers match the legend on each side. Look at how the error is found (summary, then field), how it's described (icon and sentence, not colour) and what no longer has to be retyped.</p>
-      <p><strong>Moment 1, shipping</strong>, got visible labels with <code>autocomplete</code> tokens, a native select for State, a real checkbox and a focus ring that's never hidden under the sticky total. <strong>Moment 3, verification</strong>, lost all three of its blockers:</p>
-      <figure class="fig"><img src="../../assets/images/case-studies/checkout-accessibility-audit/verify.webp" width="2400" height="1500" alt="Verification step before and after: six code boxes, a 30-second timer, paste disabled and a distorted-text CAPTCHA, replaced by one labelled code field with a suggestion from Messages, a 10-minute code, resend and call options and no CAPTCHA" data-zoom loading="lazy"><figcaption><b>Moment 3 · Verification.</b> One field with <code>autocomplete="one-time-code"</code> works with paste, autofill and password managers, which is what 3.3.8 asks for. Bot checks move behind the scenes.</figcaption></figure>
+      <p class="ba-cap">Drag to compare. Markers match the legend on each side.</p>
+      <p>The shipping step got visible labels with <code>autocomplete</code> tokens, a native select for State, a real checkbox and a focus ring the sticky total never covers. Verification lost all three of its blockers:</p>
+      <figure class="fig"><img src="../../assets/images/case-studies/checkout-accessibility-audit/verify.webp" width="2400" height="1500" alt="Verification step before and after: six code boxes, a 30-second timer, paste disabled and a distorted-text CAPTCHA, replaced by one labelled code field with a suggestion from Messages, a 10-minute code, resend and call options and no CAPTCHA" data-zoom loading="lazy"><figcaption><b>Verification.</b> One field with <code>autocomplete="one-time-code"</code> works with paste, autofill and password managers, which is what 3.3.8 asks for. Bot checks move to the background.</figcaption></figure>
     </div></div>
     <div class="blk"><span class="blk-tag">Content spec</span><div>
-      <h2>Writing what people hear, not just what they see</h2>
-      <p>I specified announcements the way I specified visuals, so engineering has a target to test against. This is also where the model's draft copy ended up, after I rewrote it.</p>
+      <h2>What a screen reader should say</h2>
+      <p>I specified announcements alongside the visuals so engineering has something to test against.</p>
       <div class="tbl-wrap"><table class="tbl">
         <thead><tr><th>Moment</th><th>Before (announced)</th><th>After (spec)</th></tr></thead>
         <tbody>
@@ -202,67 +192,47 @@
           <tr><td>Code field</td><td>"Edit text" × 6</td><td>"Verification code, edit text, 2 of 6 digits entered."</td></tr>
         </tbody>
       </table></div>
-      <figure class="fig"><img src="../../assets/images/case-studies/checkout-accessibility-audit/focus-order.webp" width="2400" height="1500" alt="Redesigned shipping form with focus order markers 1 to 9 in reading order, next to a spec panel listing the intended screen reader announcement for key steps" data-zoom loading="lazy"><figcaption><b>Focus order is part of the design.</b> One path in reading order, each step with the words a screen reader should say. Exact wording varies by screen reader and browser.</figcaption></figure>
+      <figure class="fig"><img src="../../assets/images/case-studies/checkout-accessibility-audit/focus-order.webp" width="2400" height="1500" alt="Redesigned shipping form with focus order markers 1 to 9 in reading order, next to a spec panel listing the intended screen reader announcement for key steps" data-zoom loading="lazy"><figcaption><b>Focus order.</b> One path in reading order, with the words a screen reader should say. Exact wording varies by screen reader and browser.</figcaption></figure>
     </div></div>
   </section>
 
   <section class="phase" id="test" aria-labelledby="ph-test">
-    <header class="phase-head"><div class="phase-num">Phase 04<b id="ph-test">Test</b></div><p>Make the manual passes repeatable by anyone on the team. Not run with users yet.</p></header>
+    <header class="phase-head"><div class="phase-num">Phase 04<b id="ph-test">Test</b></div><p>Scripts anyone on a team could repeat. Not run with users.</p></header>
     <div class="blk"><span class="blk-tag">Test scripts</span><div>
-      <h2>Scripts for screen reader and voice control, per step</h2>
-      <p>Each step has a short script and a clear pass condition. Voice control depends on 2.5.3 Label in Name: people say what they see.</p>
+      <h2>Screen reader and voice control scripts, per step</h2>
+      <p>Voice control depends on 2.5.3 Label in Name: people say what they see.</p>
       <div class="tbl-wrap"><table class="tbl">
         <thead><tr><th>Step</th><th>Screen reader / voice</th><th>Pass if…</th></tr></thead>
         <tbody>
           <tr><td>Shipping</td><td>Tab through every field; "Click State", choose by name</td><td>Every field is reachable by its visible label; nothing is just "edit text"</td></tr>
           <tr><td>Payment errors</td><td>Submit a short card number; follow the alert's link</td><td>The summary is announced and focused; each link lands on its field</td></tr>
           <tr><td>Verification</td><td>Paste a code; dictate it; "Click Verify and continue"</td><td>Paste works; no CAPTCHA; nothing times out</td></tr>
-          <tr><td>Review &amp; pay</td><td>Navigate by headings; open "Edit" and return</td><td>All details readable before paying; edits keep data</td></tr>
         </tbody>
       </table></div>
-      <p class="note"><b>Next, not done:</b> moderated sessions with people who use NVDA, JAWS or VoiceOver daily, keyboard and switch users, people with low vision and people with cognitive disabilities, recruited through a disability-inclusive panel and paid for their time. Ship only if each can finish checkout, including one planted error, without help.</p>
+      <p class="note">Next would be paid, moderated sessions with daily screen reader users, keyboard and switch users, and people with low vision or cognitive disabilities.</p>
     </div></div>
   </section>
 
   <section class="phase" id="deliver" aria-labelledby="ph-deliver">
-    <header class="phase-head"><div class="phase-num">Phase 05<b id="ph-deliver">Deliver</b></div><p>An order to ship fixes in, a way to roll them out, and the signals that say they worked.</p></header>
-    <div class="blk"><span class="blk-tag">What changed</span><div class="wide"><h2>What changed</h2>
-      <div class="changes">
-        <div class="chg head"><div>Before</div><div>After</div><div>Why it matters</div></div>
-        <div class="chg"><div data-l="Before">Placeholder labels, no autofill</div><div data-l="After">Visible labels with <code>autocomplete</code> tokens</div><div data-l="Why it matters">Nothing disappears mid-typing; one tap fills the address</div></div>
-        <div class="chg"><div data-l="Before">Red toast that vanishes in 4 s</div><div data-l="After">Persistent, announced summary plus inline messages that suggest the fix</div><div data-l="Why it matters">Recovering from a mistake is where people give up</div></div>
-        <div class="chg"><div data-l="Before">Six boxes, no paste, CAPTCHA, 30 s timer</div><div data-l="After">One pasteable field, 10-minute code, risk checks in the background</div><div data-l="Why it matters">Three blockers gone from the last step before paying</div></div>
-        <div class="chg"><div data-l="Before">Div dropdown, 14px checkbox, no focus ring</div><div data-l="After">Native select and checkbox, 3px focus ring never covered</div><div data-l="Why it matters">Keyboard and voice users can reach and see every control</div></div>
-      </div>
+    <header class="phase-head"><div class="phase-num">Phase 05<b id="ph-deliver">Deliver</b></div><p>An order to ship fixes in, and how I'd know they worked.</p></header>
+    <div class="blk"><span class="blk-tag">Fix order</span><div>
+      <h2>Which fixes I'd ship first</h2>
+      <p>About half the fixes live in shared components (labels, focus ring, select, checkbox, contrast), so I'd ship those first, with paste allowed. Then the error summary, single code field and billing reuse. Replacing the CAPTCHA comes last, since it needs a fraud team and a gradual rollout. I wouldn't A/B test access fixes: a split test keeps some people on a checkout they can't finish.</p>
     </div></div>
-    <div class="blk"><span class="blk-tag">Roadmap</span><div>
-      <h2>Fix order is a design decision too</h2>
-      <p>I placed each finding by severity and effort and marked where its fix lives. Half are fixed once in shared components, which turned "eighteen tickets" into "nine components" and improves every form on the site, not just checkout.</p>
-      <div class="tbl-wrap"><table class="tbl">
-        <thead><tr><th>Sprint</th><th>Ships</th><th>Who</th></tr></thead>
-        <tbody>
-          <tr><td>1</td><td>Paste allowed, native select, labels, focus ring, contrast, checkbox; CAPTCHA skipped for low-risk sessions</td><td>Design system, checkout engineers</td></tr>
-          <tr><td>2</td><td>Error summary, sticky bar rule, one code field, code expiry, billing reuse, error suggestions, autofill</td><td>Checkout, content design, auth</td></tr>
-          <tr><td>3</td><td>CAPTCHA replaced by background risk signals</td><td>Fraud and risk team</td></tr>
-        </tbody>
-      </table></div>
-      <p class="note"><b>Don't A/B test access.</b> A split test would keep some disabled customers on a checkout they can't finish. Component fixes ship to everyone with before/after measurement; new patterns go behind a flag only for fast rollback; only the CAPTCHA removal rolls out gradually, because its real risk is fraud.</p>
-    </div></div>
-    <div class="blk"><span class="blk-tag">Metrics</span><div class="wide"><h2>What I'd measure after launch</h2>
-      <p>Sites can't, and shouldn't, detect who uses assistive technology, so these track the barriers themselves. All values are targets for a concept, not results.</p>
-      <div class="metrics">
-        <div class="metric"><span class="kind target">Target</span><b>0</b><h4>New blocker or high findings per release</h4><p>From the axe run in CI plus a manual smoke test each release; a new one stops the release.</p></div>
-        <div class="metric"><span class="kind target">Target</span><b>Up vs. baseline</b><h4>Completion after the first form error</h4><p>Share of sessions that hit a validation error and still pay. Recovery is where inaccessible checkouts lose people.</p></div>
-        <div class="metric"><span class="kind target">Target</span><b>≥ 70%</b><h4>Codes pasted or autofilled</h4><p>Share of verification codes entered by paste or autofill rather than typed digit by digit, from input events.</p></div>
-        <div class="metric"><span class="kind target">Target</span><b>No rise</b><h4>Fraud rate after CAPTCHA removal</h4><p>Guardrail, read with the fraud team per risk tier as the rollout widens.</p></div>
-      </div>
+    <div class="blk"><span class="blk-tag">Measuring it<span class="src s-prop">Proposed</span></span><div>
+      <h2>How I'd know it worked</h2>
+      <p>Sites can't, and shouldn't, detect who uses assistive technology, so these track the barriers themselves.</p>
+      <ul>
+        <li><strong>New blocker or high findings per release.</strong> From an axe run in CI plus a manual keyboard smoke test; any new one holds the release.</li>
+        <li><strong>Completion after a form error.</strong> Share of sessions that hit a validation error and still pay, compared with before the change.</li>
+        <li><strong>Codes pasted or autofilled.</strong> Share of verification codes entered by paste or autofill, read alongside the fraud rate.</li>
+      </ul>
     </div></div>
     <div class="blk"><span class="blk-tag">Reflection</span><div>
-      <h2>What this project taught me</h2>
+      <h2>What I took from it</h2>
       <div class="cards">
-        <div class="card"><span class="label">01</span><h4>Accessible design is mostly native HTML</h4><p>Three of the worst findings came from custom controls. The best fix was usually the element the browser already understands.</p></div>
-        <div class="card"><span class="label">02</span><h4>A model is a fast first reader, not an auditor</h4><p>It saved hours of grouping and first drafts. It never found the focus or memory problems; only the keyboard and screen reader passes did.</p></div>
-        <div class="card"><span class="label">03</span><h4>Audits apply to the auditor</h4><p>My first redesign used a #777 placeholder just under 4.5:1. Running the same contrast check on my "after" screens caught it.</p></div>
+        <div class="card"><span class="label">01</span><h4>Most fixes were native HTML</h4><p>Three of the worst patterns came from custom controls. The fix was usually the element the browser already understands.</p></div>
+        <div class="card"><span class="label">02</span><h4>A composite has limits</h4><p>It shows method, not how often these failures occur. A real audit needs a real site and, before shipping, disabled users.</p></div>
       </div>
     </div></div>
     <div class="blk"><span class="blk-tag">Sources</span><div>

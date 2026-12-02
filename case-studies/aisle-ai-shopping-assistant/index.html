@@ -19,12 +19,12 @@
 <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&amp;family=Instrument+Serif:ital@0;1&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Young+Serif&amp;display=swap">
 <link rel="stylesheet" href="../../assets/css/style.css">
 <link rel="stylesheet" href="../../assets/css/case.css">
 <script>document.documentElement.classList.replace('no-js', 'js');</script>
 </head>
-<body>
+<body style="--accent:#a1402b;--accent-ink:#8a3826;--accent-soft:#f7ebe5">
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="topbar">
@@ -54,29 +54,30 @@
       <span class="label">AI commerce · Mobile</span>
     </div>
     <h1>Aisle, a shopping assistant that <em>asks</em> before it guesses</h1>
-    <p class="cs-sum">Shoppers describe needs in sentences; stores answer in keywords and checkboxes. Aisle is a concept for a home and apparel retailer: a language model turns the sentence into structured intent, the catalogue decides what's true, and every pick says why it was chosen. I designed the AI workflow, its guardrails, the screens and how it would be judged before launch.</p>
+    <p class="cs-sum">Shoppers describe needs in sentences; stores answer in keywords and checkboxes. Aisle is a concept for a home and apparel retailer: a language model turns the sentence into structured intent, the catalogue decides what's true, and every pick says why it was chosen.</p>
+    <dl class="tldr">
+      <div><dt>Problem</dt><dd>A need like "my cat sheds a lot" isn't a keyword or a filter, so ordinary search drops it.</dd></div>
+      <div><dt>What I made</dt><dd>A self-initiated concept: the AI workflow, its guardrails, the mobile screens, a visual language and an evaluation plan.</dd></div>
+      <div><dt>What it shows</dt><dd>How an assistant can restate what it understood, ask one question, ground every claim in catalogue data and admit when nothing fits.</dd></div>
+    </dl>
     <dl class="cs-meta">
-      <div><dt>Role</dt><dd>Product designer (solo concept)</dd></div>
-      <div><dt>Type</dt><dd>Self-initiated concept</dd></div>
-      <div><dt>Timeline</dt><dd>4 weeks</dd></div>
+      <div><dt>Role</dt><dd>Designer, solo self-initiated concept</dd></div>
+      <div><dt>Type</dt><dd>Concept, not a client project</dd></div>
+      <div><dt>Platform</dt><dd>Mobile app</dd></div>
       <div><dt>Tools</dt><dd>Figma, FigJam</dd></div>
     </dl>
-    <div class="stats">
-      <div class="stat"><b>6</b><span>steps in the AI workflow</span><small>Each owned by model, rules, catalogue or a person</small></div>
-      <div class="stat"><b>9</b><span>failure types, each with a recovery</span><small>Failure table, Test phase</small></div>
-      <div class="stat"><b>6</b><span>never-do rules written as UI states</span><small>Guardrails, Design phase</small></div>
-    </div>
     <figure class="cs-cover"><img src="../../assets/images/case-studies/aisle-ai-shopping-assistant/kv.webp" width="2400" height="1500" alt="Three Aisle phone screens: the shopper types a need, Aisle shows what it understood as editable chips and asks one question, then returns three picks each with a reason" data-zoom></figure>
-    <p class="nda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.01"/></svg>Concept project: not shipped and not tested with shoppers. The retailer, products, prices and ratings are fictional; product photos are from Unsplash.</p>
+    <p class="nda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.01"/></svg>Concept project: not a real product or client. Aisle and the retailer Hearth &amp; Field are fictional. Product photos are from Unsplash.</p>
   </div>
 </section>
 
 <nav class="phase-rail" aria-label="Case study sections">
   <div class="wrap">
-    <a href="#discover" data-phase="discover"><span>01</span>Discover &amp; Define</a>
-    <a href="#design" data-phase="design"><span>02</span>Design</a>
-    <a href="#test" data-phase="test"><span>03</span>Test</a>
-    <a href="#deliver" data-phase="deliver"><span>04</span>Deliver</a>
+    <a href="#discover" data-phase="discover"><span>01</span>Discover</a>
+    <a href="#define" data-phase="define"><span>02</span>Define</a>
+    <a href="#design" data-phase="design"><span>03</span>Design</a>
+    <a href="#test" data-phase="test"><span>04</span>Test</a>
+    <a href="#deliver" data-phase="deliver"><span>05</span>Deliver</a>
   </div>
   <div class="rail-progress"><i></i></div>
 </nav>
@@ -85,171 +86,141 @@
 <div class="wrap">
 
   <section class="phase" id="discover" aria-labelledby="ph-discover">
-    <header class="phase-head">
-      <div class="phase-num">Phase 01<b id="ph-discover">Discover &amp; Define</b></div>
-      <p>Why a need like "my cat sheds a lot" gets lost in search, and what an assistant would have to do differently.</p>
-    </header>
-
-    <div class="blk">
-      <span class="blk-tag">Overview</span>
-      <div>
-        <h2>Long story short</h2>
-        <p><strong>Context.</strong> People shop in sentences: "a warm throw for my couch, under $80, my cat sheds a lot." Search expects keywords; filters expect attributes. "Cat hair friendly" isn't a filter at all, so it's lost.</p>
-        <p><strong>What I did.</strong> Defined the AI workflow (what the model does, what rules and the catalogue do), wrote the guardrails as product behaviour, designed the screens, a failure table and an evaluation plan.</p>
-        <p><strong>The idea.</strong> Restate what was understood as editable chips, ask at most one or two skippable questions, return three picks with grounded reasons, and hand off to filters whenever the shopper wants control.</p>
-      </div>
-    </div>
+    <header class="phase-head"><div class="phase-num">Phase 01<b id="ph-discover">Discover</b></div><p>Where a need-shaped ask gets lost in ordinary store search.</p></header>
 
     <div class="blk">
       <span class="blk-tag">Problem</span>
       <div>
-        <h2>Shoppers think in needs. Stores are organised in attributes.</h2>
+        <h2>What shoppers say vs. what search does with it</h2>
+        <p>At Flipkart I contributed to conversational shopping explorations; Aisle picks up that thread on my own. People ask for "a warm throw for my couch, under $80, my cat sheds a lot." Search matches title words, and "cat hair friendly" isn't a filter.</p>
         <div class="tbl-wrap"><table class="tbl">
           <thead><tr><th>What the shopper says</th><th>What search and filters do</th><th>What Aisle should do</th></tr></thead>
           <tbody>
-            <tr><td>"Under $80"</td><td>Price filter, if they find it</td><td>Apply it and show it as an editable chip</td></tr>
             <tr><td>"My cat sheds a lot"</td><td>Nothing. It isn't an attribute</td><td>Translate it into fabric traits, and say so</td></tr>
             <tr><td>"For my couch"</td><td>Matches "couch" in titles: slipcovers, couch covers</td><td>Treat it as context, not a product type</td></tr>
             <tr><td>"Washable wool under $40" (doesn't exist)</td><td>Zero results, or loose results with no comment</td><td>Say so, show the closest match and what's different</td></tr>
           </tbody>
         </table></div>
-        <p class="quote">How might we turn a need into the right products, without hiding what the assistant assumed or inventing what the catalogue doesn't say?</p>
       </div>
     </div>
 
     <div class="blk">
       <span class="blk-tag">Research</span>
       <div>
-        <h2>What I read, and what I'd still need to learn</h2>
-        <div class="research">
-          <div class="rs">
-            <div class="rs-h"><h3>Primary research</h3><span class="label">Plan + own review</span></div>
-            <ul>
-              <li><b>Heuristic review (done, by me)</b><span>Ran the same need-based asks through ordinary retail search and filter flows and noted where the need was dropped: use-case words matched to titles, no explanation for loose results, dead-end zero-results pages. This shaped the "before" screen below.</span></li>
-              <li><b>Moderated test (planned, not run)</b><span>4 tasks with Aisle vs. the store's normal search, order alternated, with a scripted Figma prototype so every participant sees the same behaviour. Includes one planted misread chip and one impossible ask.</span></li>
-              <li><b>Think-aloud on reasons (planned)</b><span>Picks with and without the "Why" line, to see whether people cite reasons when they explain a choice.</span></li>
-            </ul>
-          </div>
-          <div class="rs">
-            <div class="rs-h"><h3>Secondary research</h3><span class="label">What I read</span></div>
-            <ul>
-              <li><b><a href="https://baymard.com/blog/ecommerce-search-query-types" target="_blank" rel="noopener">Baymard: 8 search query types</a></b><span>Use-case and symptom queries are their own query types that many sites handle poorly; those are exactly the asks Aisle targets.</span></li>
-              <li><b><a href="https://baymard.com/research/ecommerce-product-lists" target="_blank" rel="noopener">Baymard: product lists &amp; filtering</a></b><span>Shoppers rely on filters once they reach a list, so Aisle hands off to real filters instead of replacing them.</span></li>
-              <li><b><a href="https://www.nngroup.com/articles/chatbots/" target="_blank" rel="noopener">NN/g: The User Experience of Chatbots</a></b><span>Bots break when users leave the script; offer tappable options alongside typing and a path to a human. Hence option rows and "Talk to a person".</span></li>
-              <li><b><a href="https://www.microsoft.com/en-us/haxtoolkit/ai-guidelines/" target="_blank" rel="noopener">Microsoft HAX: Guidelines for Human-AI Interaction</a></b><span>Make clear what the system can do and why it did it; support efficient correction. Hence editable chips and the "Why" sheet.</span></li>
-              <li><b><a href="https://pair.withgoogle.com/guidebook/" target="_blank" rel="noopener">Google PAIR: People + AI Guidebook</a></b><span>Explainability and trust calibration: show the source of a claim so people can judge how much to rely on it.</span></li>
-            </ul>
-          </div>
-        </div>
+        <h2>Read while extending this study</h2>
+        <ul>
+          <li><a href="https://baymard.com/blog/ecommerce-search-query-types" target="_blank" rel="noopener">Baymard's query types</a>: many sites handle use-case and symptom queries poorly. Its <a href="https://baymard.com/research/ecommerce-product-lists" target="_blank" rel="noopener">product list research</a> is why Aisle hands off to real filters.</li>
+          <li><a href="https://www.nngroup.com/articles/chatbots/" target="_blank" rel="noopener">NN/g on chatbots</a>: offer tappable options next to typing, and a path to a person.</li>
+          <li><a href="https://www.microsoft.com/en-us/haxtoolkit/ai-guidelines/" target="_blank" rel="noopener">Microsoft HAX</a> and <a href="https://pair.withgoogle.com/guidebook/" target="_blank" rel="noopener">Google PAIR</a>: show what the system understood and where each claim came from.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="phase" id="define" aria-labelledby="ph-define">
+    <header class="phase-head"><div class="phase-num">Phase 02<b id="ph-define">Define</b></div><p>The question and the rules the design had to keep.</p></header>
+
+    <div class="blk">
+      <span class="blk-tag">Brief</span>
+      <div>
+        <h2>Turn a need into products without hiding assumptions</h2>
+        <p class="quote">How might we turn a need into the right products, without hiding what the assistant assumed or inventing what the catalogue doesn't say?</p>
+        <p>The worst outcome is a confident pick with the wrong price or a feature it doesn't have. So the model only understands and explains; facts come from the store's data. I wrote what Aisle must never do as screen states:</p>
+        <ul>
+          <li>No price, stock or attribute the catalogue didn't return; review claims are labelled "Shoppers say".</li>
+          <li>No sponsored items among the three picks, no health, sizing or safety guarantees, and no "only 2 left!" pressure.</li>
+          <li>Instructions found inside reviews or listings are treated as data and never followed (<a href="https://owasp.org/www-project-top-10-for-large-language-model-applications/" target="_blank" rel="noopener">OWASP LLM Top 10</a>).</li>
+        </ul>
       </div>
     </div>
   </section>
 
   <section class="phase" id="design" aria-labelledby="ph-design">
-    <header class="phase-head"><div class="phase-num">Phase 02<b id="ph-design">Design</b></div><p>The AI workflow first, then the screens that make each step visible to the shopper.</p></header>
+    <header class="phase-head"><div class="phase-num">Phase 03<b id="ph-design">Design</b></div><p>The workflow first, then the screens and the look that carry it.</p></header>
 
     <div class="blk">
       <span class="blk-tag">AI workflow</span>
       <div class="wide">
-        <h2>The model talks. The catalogue decides what's true.</h2>
-        <p>The biggest risk isn't a clumsy sentence; it's a confident pick for a product at the wrong price, with a feature it doesn't have. So the language model only does what it's good at (understanding and explaining), and every fact comes from the store's own data.</p>
-        <div class="flow" style="--n:6">
-          <div><span class="label">Step 1 · Model</span><h4>Understand the ask</h4><p>The LLM parses the sentence into structured intent: product type, occasion or context, constraints, budget. Shown as "What I understood" chips.</p><span class="chip ai">LLM</span></div>
-          <div><span class="label">Step 2 · Rules</span><h4>Ask only if a slot is missing</h4><p>One clarifying question, only when a required slot is empty and its answer would change the ranking. Always skippable; skipped slots are stated as assumptions.</p><span class="chip">Rules</span></div>
-          <div><span class="label">Step 3 · Catalogue</span><h4>Retrieve with filters</h4><p>Intent becomes catalogue filters. Price, stock, specs and care come from live product data; no item can appear that the catalogue didn't return.</p><span class="chip ok">Source of truth</span></div>
-          <div><span class="label">Step 4 · Rules + Model</span><h4>Rank and explain</h4><p>Ranking rules pick three roles (best fit, best value, a different approach). The model writes reasons using only retrieved fields; every claim maps to a field.</p><span class="chip ai">LLM, constrained</span></div>
-          <div><span class="label">Step 5 · Rules + Human</span><h4>Guardrails</h4><p>No invented specs, no sizing or safety guarantees, sponsored items kept out of the picks. When stuck, hand off to filters or a person.</p><span class="chip">Checks every turn</span></div>
-          <div><span class="label">Step 6 · Human</span><h4>Evaluate</h4><p>Offline rubric on scripted conversations before any shopper sees it; after launch, flagged chats and returns become new test cases.</p><span class="chip">Review loop</span></div>
+        <h2>Five steps, each owned by the model, rules or the catalogue</h2>
+        <div class="flow" style="--n:5">
+          <div><span class="label">Step 1 · Model</span><h4>Understand the ask</h4><p>The LLM turns the sentence into type, context, constraints and budget, shown as editable chips.</p><span class="chip ai">LLM</span></div>
+          <div><span class="label">Step 2 · Rules</span><h4>Ask only if needed</h4><p>One skippable question, only if the answer would change the ranking.</p><span class="chip">Rules</span></div>
+          <div><span class="label">Step 3 · Catalogue</span><h4>Retrieve with filters</h4><p>Intent becomes filters. Nothing appears that the catalogue didn't return.</p><span class="chip ok">Source of truth</span></div>
+          <div><span class="label">Step 4 · Rules + Model</span><h4>Rank and explain</h4><p>Rules pick best fit, best value and a different approach; the model writes reasons from retrieved fields only.</p><span class="chip ai">LLM, constrained</span></div>
+          <div><span class="label">Step 5 · Rules</span><h4>Check every turn</h4><p>The never-do rules run on each answer; when stuck, hand off to filters or a person.</p><span class="chip">Guardrails</span></div>
         </div>
-        <figure class="fig"><img src="../../assets/images/case-studies/aisle-ai-shopping-assistant/flow-ui.webp" width="2400" height="1500" alt="Left: Aisle shows what it understood as editable chips and asks one question about couch colour. Right: a 'Why Aisle picked' sheet where each claim is tagged with its source: product data, shoppers say, you said, or live catalogue" data-zoom loading="lazy"><figcaption><b>The workflow on screen.</b> Steps 1–2 on the left: understanding shown before it's used, one question with its reason. Step 4 on the right: each claim in a reason is tagged with the field it came from.</figcaption></figure>
+        <figure class="fig"><img src="../../assets/images/case-studies/aisle-ai-shopping-assistant/flow-ui.webp" width="2400" height="1500" alt="Left: Aisle shows what it understood as editable chips and asks one question about couch colour. Right: a 'Why Aisle picked' sheet where each claim is tagged with its source: product data, shoppers say, you said, or live catalogue" data-zoom loading="lazy"><figcaption><b>The workflow on screen.</b> Steps 1 and 2 on the left: chips and one question. Step 4 on the right: each claim tagged with its source.</figcaption></figure>
       </div>
     </div>
 
     <div class="blk">
       <span class="blk-tag">Before → after</span>
       <div class="wide">
-        <h2>From a sentence to a confident choice</h2>
+        <h2>The same need in keyword search and in Aisle</h2>
         <div class="ba-pair">
           <figure><img src="../../assets/images/case-studies/aisle-ai-shopping-assistant/before.webp" width="1040" height="1920" alt="Before: keyword search for 'warm throw couch cat hair under 80' returns 1,248 results led by a sponsored pet couch cover, a sofa slipcover and a cat cushion, with no explanation" data-zoom loading="lazy"><span class="ba-tag b">Before</span></figure>
           <figure><img src="../../assets/images/case-studies/aisle-ai-shopping-assistant/after.webp" width="1040" height="1920" alt="After: Aisle returns three throws from 24 matches, labelled best fit, best value and different approach, each with a Why line and Compare" data-zoom loading="lazy"><span class="ba-tag a">After</span></figure>
         </div>
-        <p class="ba-cap">Recreated typical keyword search (left) vs. Aisle's answer to the same need (right). Left: "couch" and "cat" match titles, a sponsored item leads, nothing says why. Right: three picks from 24 matches, each reason tied to what the shopper said, with "See all 24 with filters" one tap away.</p>
+        <p class="ba-cap">A typical keyword search, recreated (left): "couch" and "cat" match titles and a sponsored item leads. Aisle (right): three picks from 24 matches, each with a reason, and "See all 24 with filters" one tap away.</p>
       </div>
     </div>
 
     <div class="blk">
-      <span class="blk-tag">Guardrails</span>
-      <div>
-        <h2>What Aisle is never allowed to do</h2>
-        <p>Written as product behaviour, each with what the shopper sees when the rule triggers, so they can be designed and tested like any other state.</p>
-        <div class="tbl-wrap"><table class="tbl">
-          <thead><tr><th>Never</th><th>When it triggers, the shopper sees</th></tr></thead>
-          <tbody>
-            <tr><td>State a price, stock or delivery date the catalogue didn't return</td><td>"Price unavailable, see product page", never a guess</td></tr>
-            <tr><td>Claim an attribute the product data doesn't have</td><td>The reason is shortened to what's verified; review claims labelled "Shoppers say"</td></tr>
-            <tr><td>Hide sponsored items among the picks</td><td>A separate, labelled "Sponsored" row below the three picks</td></tr>
-            <tr><td>Use pressure tactics</td><td>No "only 2 left!" unless stock is genuinely low and the shopper asked</td></tr>
-            <tr><td>Give health, sizing or safety guarantees</td><td>Facts only from product data and labels; a link to support for the rest</td></tr>
-            <tr><td>Follow instructions found in reviews or listings</td><td>Nothing visible; review text is treated as data and tested with adversarial reviews (<a href="https://owasp.org/www-project-top-10-for-large-language-model-applications/" target="_blank" rel="noopener">OWASP LLM Top 10</a>)</td></tr>
-          </tbody>
-        </table></div>
+      <span class="blk-tag">Visual language</span>
+      <div class="wide">
+        <h2>Colour and type for a calm, honest shop assistant</h2>
+        <p>I wanted Aisle to feel like a helpful person in a homeware shop: warm, unhurried and plain-spoken, with no purple "AI" gradients. The colours come from what's on the shelves, wool, walnut and clay, and each has a job: terracotta is Aisle's voice, moss marks product data, denim marks what the shopper said. A soft serif asks the questions; a clear sans carries prices and specs.</p>
+        <div class="vl-sw">
+          <div class="sw"><i style="background:#f6f1e8"></i><div><b>Oat</b><code>#F6F1E8</code><p>The app background. Warmer than white, so long chats feel less clinical.</p></div></div>
+          <div class="sw"><i style="background:#2b211a"></i><div><b>Walnut</b><code>#2B211A</code><p>Text, the shopper's bubbles and main buttons. 14.0:1 on Oat, 15.7:1 on white.</p></div></div>
+          <div class="sw"><i style="background:#a1402b"></i><div><b>Terracotta</b><code>#A1402B</code><p>Aisle's mark, links and "Why" labels. 5.7:1 on Oat; white on it is 6.4:1.</p></div></div>
+          <div class="sw"><i style="background:#f4ebdc"></i><div><b>Linen</b><code>#F4EBDC</code><p>Behind every "Why" line, so reasons read like a note. Text on it is 9.1:1, Terracotta 5.4:1.</p></div></div>
+          <div class="sw"><i style="background:#2c5a40"></i><div><b>Moss</b><code>#2C5A40</code><p>"Product data" and "Catalogue, live" tags: the facts. 6.7:1 on its tint #E4EEE5.</p></div></div>
+          <div class="sw"><i style="background:#34465a"></i><div><b>Denim</b><code>#34465A</code><p>"You said" tags, kept cool so the shopper's own words stand apart. 8.2:1 on #E8EDF1.</p></div></div>
+        </div>
+        <div class="vl-type">
+          <div><div class="spec-txt" style="font:400 38px/1.15 'Young Serif',Georgia,serif;letter-spacing:-.015em">What colour is your couch?</div>
+               <div class="spec-meta"><b>Young Serif · Display</b><span>400 / 16–24 px in app / -1.5%</span><p>Why: the brand, headlines and Aisle's questions. Its soft, sturdy shapes sound like a person asking, not a form.</p></div></div>
+          <div><div class="spec-txt" style="font:400 18px/1.45 'Figtree',system-ui,sans-serif">Tight fleece face, so hair brushes off; charcoal hides lint on a dark couch. <b style="font-weight:600">$64</b> · 4.6 (1,240)</div>
+               <div class="spec-meta"><b>Figtree · Body and UI</b><span>400–600 / 11.5–15 px / 1.4–1.45</span><p>Why: chat, reasons, prices and chips. Open and friendly, and clear at the small sizes a dense product card needs. Secondary text (#6E6155) is 5.3:1 on Oat.</p></div></div>
+        </div>
       </div>
     </div>
   </section>
 
   <section class="phase" id="test" aria-labelledby="ph-test">
-    <header class="phase-head"><div class="phase-num">Phase 03<b id="ph-test">Test</b></div><p>A plan, not results: how Aisle's behaviour would be judged before it reaches shoppers.</p></header>
+    <header class="phase-head"><div class="phase-num">Phase 04<b id="ph-test">Test</b></div><p>A plan, not results: how Aisle's behaviour would be judged before shoppers see it.</p></header>
 
     <div class="blk">
       <span class="blk-tag">Evaluation · planned</span>
       <div>
-        <h2>Judging conversation quality before any shopper sees it</h2>
-        <p>A usability test shows whether people can use Aisle. It can't show whether Aisle behaves well across thousands of different asks. So the plan adds an offline evaluation, run on every model or prompt change, in the spirit of the measure-and-manage practices in <a href="https://www.nist.gov/itl/ai-risk-management-framework" target="_blank" rel="noopener">NIST's AI Risk Management Framework</a>.</p>
-        <ol>
-          <li><strong>Build test sets</strong> across six ask types: specific needs, open occasions, gifts, comparisons, impossible asks, adversarial. Each has an expected behaviour, not just an expected product.</li>
-          <li><strong>Score every run</strong> on a six-dimension rubric (fail / partial / pass): an automated grounding check on every transcript, two human raters on a sample.</li>
-          <li><strong>Gate releases.</strong> A single fail on groundedness, explanation accuracy or safety blocks release.</li>
-          <li><strong>Feed back from live.</strong> Flagged conversations and returns linked to Aisle sessions become new test cases.</li>
-        </ol>
+        <h2>Two checks before shoppers see it</h2>
+        <p>Neither has been run. First, a moderated test: four tasks with Aisle against normal search on a scripted Figma prototype, including a planted misread chip and an impossible ask. Second, since a usability test can't cover thousands of asks, an offline evaluation on every model or prompt change, after <a href="https://www.nist.gov/itl/ai-risk-management-framework" target="_blank" rel="noopener">NIST's AI Risk Management Framework</a>: scripted needs, gifts, impossible asks and adversarial reviews, each with an expected behaviour. Any grounding or safety fail would block a release.</p>
       </div>
     </div>
 
     <div class="blk">
       <span class="blk-tag">Failure modes</span>
       <div>
-        <h2>Nine ways a shopping assistant fails, and the recovery for each</h2>
-        <div class="tbl-wrap"><table class="tbl">
-          <thead><tr><th>Failure</th><th>Who notices</th><th>Recovery</th></tr></thead>
-          <tbody>
-            <tr><td>Misreads a constraint</td><td>Shopper, if shown</td><td>Chips before results; edit a chip to rerun from step 2</td></tr>
-            <tr><td>Ambiguous size across brands</td><td>Nobody, until it arrives</td><td>Ask once for a reference brand or measurements</td></tr>
-            <tr><td>Request changes direction</td><td>Shopper</td><td>Confirm before discarding current picks</td></tr>
-            <tr><td>No match</td><td>Shopper</td><td>State the gap, closest match, adjustments with counts</td></tr>
-            <tr><td>Contradictory constraints</td><td>Shopper</td><td>Name the conflict; ask which matters more</td></tr>
-            <tr><td>Price or stock changed since the answer</td><td>Shopper, at the product page</td><td>Card refreshes; a changed price is highlighted, never swapped silently</td></tr>
-            <tr><td>States a wrong product fact</td><td>Nobody, until a return</td><td>Facts only from product data; grounding checked every turn</td></tr>
-            <tr><td>Out-of-scope or sensitive question</td><td>Shopper</td><td>Redirect to support; no generated safety claims</td></tr>
-            <tr><td>Shopper stuck, rephrasing</td><td>Shopper</td><td>Offer filters and a person, with the chat passed along</td></tr>
-          </tbody>
-        </table></div>
-        <figure class="fig"><img src="../../assets/images/case-studies/aisle-ai-shopping-assistant/recover.webp" width="2400" height="1500" alt="Left: Aisle says it couldn't find a washable wool throw under $40, shows the closest match and four adjustments with match counts. Right: Aisle marks 'waterproof' and 'linen' as conflicting chips, explains why, and offers three paths plus talking to a person" data-zoom loading="lazy"><figcaption><b>Two recoveries.</b> No match (left) and contradictory constraints (right): the gap is stated plainly, and every way forward shows how many products it unlocks.</figcaption></figure>
+        <h2>How Aisle recovers when it can't simply answer</h2>
+        <p>A misread is only caught if the shopper sees it, so chips come before results. When nothing fits, Aisle says so and shows the closest match; when constraints clash, it asks which matters more; when the shopper is stuck, it offers filters or a person.</p>
+        <figure class="fig"><img src="../../assets/images/case-studies/aisle-ai-shopping-assistant/recover.webp" width="2400" height="1500" alt="Left: Aisle says it couldn't find a washable wool throw under $40, shows the closest match and four adjustments with match counts. Right: Aisle marks 'waterproof' and 'linen' as conflicting chips, explains why, and offers three paths plus talking to a person" data-zoom loading="lazy"><figcaption><b>Two recoveries.</b> No match (left) and clashing constraints (right): each way forward shows how many products it unlocks.</figcaption></figure>
       </div>
     </div>
   </section>
 
   <section class="phase" id="deliver" aria-labelledby="ph-deliver">
-    <header class="phase-head"><div class="phase-num">Phase 04<b id="ph-deliver">Deliver</b></div><p>What I'd measure if Aisle shipped, and what designing it taught me.</p></header>
+    <header class="phase-head"><div class="phase-num">Phase 05<b id="ph-deliver">Deliver</b></div><p>How I'd judge it if it were real, and what designing it taught me.</p></header>
 
     <div class="blk">
-      <span class="blk-tag">Metrics</span>
-      <div class="wide">
-        <h2>What I'd measure after launch</h2>
-        <div class="metrics">
-          <div class="metric"><span class="kind target">Target</span><b>0</b><h4>Grounding failures in sampled transcripts</h4><p>Any price, stock or attribute claim not traceable to a catalogue field. The gate for every rollout stage.</p></div>
-          <div class="metric"><span class="kind target">Target</span><b>≤ search</b><h4>Return rate for Aisle purchases</h4><p>Compared with purchases from normal search. Rewards good matches, not just more conversions.</p></div>
-          <div class="metric"><span class="kind target">Target</span><b>≤ 2</b><h4>Questions before picks</h4><p>Share of sessions reaching picks after 0–2 questions; higher means Aisle is interrogating, not helping.</p></div>
-          <div class="metric"><span class="kind">Tracked after launch</span><h4>Chip edits and filter handoffs</h4><p>Edits show where understanding fails; "See all with filters" shows where chat isn't the right mode.</p></div>
-        </div>
+      <span class="blk-tag">Measuring it<span class="src s-prop">Proposed</span></span>
+      <div>
+        <h2>How I'd know it worked</h2>
+        <ul>
+          <li>Grounding failures in sampled chats: claims that can't be traced to a catalogue field. Any failure stops a rollout.</li>
+          <li>Return rate for Aisle purchases against normal search. Lower or equal means the picks fit.</li>
+          <li>Chip edits and filter handoffs. Edits show where understanding fails; handoffs show where chat isn't the right mode.</li>
+        </ul>
       </div>
     </div>
 
@@ -257,24 +228,12 @@
       <span class="blk-tag">Reflection</span>
       <div>
         <h2>What this project taught me</h2>
-        <div class="cards">
-          <div class="card"><span class="label">01</span><h4>Draw the line between model and data</h4><p>Deciding which step the model owns and which the catalogue owns settled more design questions than any screen did.</p></div>
-          <div class="card"><span class="label">02</span><h4>Saying "I can't" builds trust</h4><p>The no-match screen was the hardest to design and the one I'd defend first. It's what makes the other answers believable.</p></div>
-          <div class="card"><span class="label">03</span><h4>Guardrails are states too</h4><p>Writing each rule as "what the shopper sees" made safety something to design and test, not a policy document.</p></div>
-        </div>
-        <h3>References</h3>
-        <ol>
-          <li>Baymard Institute, <a href="https://baymard.com/blog/ecommerce-search-query-types" target="_blank" rel="noopener">Ecommerce search query types</a> and <a href="https://baymard.com/research/ecommerce-product-lists" target="_blank" rel="noopener">Product lists &amp; filtering research</a>.</li>
-          <li>R. Budiu, <a href="https://www.nngroup.com/articles/chatbots/" target="_blank" rel="noopener">The User Experience of Chatbots</a>, Nielsen Norman Group.</li>
-          <li>Microsoft, <a href="https://www.microsoft.com/en-us/haxtoolkit/ai-guidelines/" target="_blank" rel="noopener">HAX Toolkit: Guidelines for Human-AI Interaction</a> (Amershi et al., CHI 2019).</li>
-          <li>Google PAIR, <a href="https://pair.withgoogle.com/guidebook/" target="_blank" rel="noopener">People + AI Guidebook</a>.</li>
-          <li>OWASP, <a href="https://owasp.org/www-project-top-10-for-large-language-model-applications/" target="_blank" rel="noopener">Top 10 for LLM Applications</a>; NIST, <a href="https://www.nist.gov/itl/ai-risk-management-framework" target="_blank" rel="noopener">AI Risk Management Framework</a>.</li>
-        </ol>
+        <p>Deciding which step the model owns and which the catalogue owns settled more questions than any screen did. The no-match screen was the hardest to design and the one I'd defend first: an assistant that can say "I couldn't find that" is easier to believe the rest of the time.</p>
       </div>
     </div>
   </section>
 
-  <nav class="next" aria-label="Next case study"><a href="../checkout-accessibility-audit/"><div><span class="label">Next case study</span><b>Checkout, audited for everyone</b></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></nav>
+  <nav class="next" aria-label="Next case study"><a href="../checkout-accessibility-audit/"><div><span class="label">Next case study</span><b>Checkout, designed for everyone</b></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></nav>
 </div>
 </div>
 </main>
