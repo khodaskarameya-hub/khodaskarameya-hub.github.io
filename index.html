@@ -19,8 +19,9 @@
 <meta property="og:image:alt" content="Ameya Khodaskar, product designer">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://ameyakhodaskar.com/assets/images/social-card.png">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon-a.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap">
@@ -92,34 +93,74 @@
       </div>
     </div>
 
-    <div class="canvas fade-up d1" id="canvas" aria-label="Animation: a payment screen goes from wireframe to finished design, gets reviewed, then completes a payment." role="img">
-      <div class="cv-bar"><i></i><i></i><i></i><span class="cv-file">checkout / payment-method.fig</span><span class="cv-stage" id="cv-stage">Sketch</span></div>
+    <div class="canvas fade-up d1" id="canvas" aria-label="Animation of three flows Ameya designs: a payment screen goes from wireframe to a completed payment; a Flipkart shopper taps a product in a video and adds it to the cart; Aisle, an AI shopping assistant, turns a request into product picks checked against the catalogue." role="img">
+      <div class="cv-bar"><i></i><i></i><i></i>
+        <span class="cv-tabs" aria-hidden="true"><span data-sc="1">Payments</span><span data-sc="2">Flipkart</span><span data-sc="3">Aisle · AI</span></span>
+        <span class="cv-stage" id="cv-stage">Sketch</span></div>
       <div class="cv-body">
-        <span class="cv-name">Pay · mobile 390</span>
         <div class="cv-art">
-          <div class="wf" aria-hidden="true">
-            <div class="cv-l" style="top:5%;height:4%;right:40%"></div>
-            <div class="cv-l" style="top:11%;height:12%"></div>
-            <div class="cv-l" style="top:34.5%;height:10.5%"></div>
-            <div class="cv-l" style="top:47%;height:10.5%"></div>
-            <div class="cv-l" style="top:59.5%;height:10.5%"></div>
-            <div class="cv-l" style="bottom:6%;height:10%"></div>
+          <div class="scn scn-pay">
+            <div class="wf" aria-hidden="true">
+              <div class="cv-l" style="top:5%;height:4%;right:40%"></div>
+              <div class="cv-l" style="top:11%;height:12%"></div>
+              <div class="cv-l" style="top:34.5%;height:10.5%"></div>
+              <div class="cv-l" style="top:47%;height:10.5%"></div>
+              <div class="cv-l" style="top:59.5%;height:10.5%"></div>
+              <div class="cv-l" style="bottom:6%;height:10%"></div>
+            </div>
+            <div class="ui" aria-hidden="true">
+              <div class="ui-top"><span>← Northwind Studio</span><span>Secure</span></div>
+              <div class="ui-amt"><small>Amount to pay</small><b>₹1,499.00</b><span>Order #NW-20418 · Ceramic mug set</span></div>
+              <div class="ui-h">Pay with</div>
+              <div class="ui-opt o1" id="opt-upi"><i>UPI</i><div>UPI<small>GPay, PhonePe, Paytm</small></div><span class="rad"></span></div>
+              <div class="ui-opt o2"><i>▭</i><div>Card<small>Visa, Mastercard, RuPay</small></div><span class="rad"></span></div>
+              <div class="ui-opt o3"><i>⌂</i><div>Netbanking<small>All major banks</small></div><span class="rad"></span></div>
+              <div class="ui-btn" id="ui-btn">Pay ₹1,499</div>
+              <div class="ui-secure">Payments are encrypted end to end</div>
+              <div class="sel-box"></div>
+            </div>
+            <div class="ok" aria-hidden="true">
+              <div class="tick"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+              <b>Payment successful</b>
+              <span>₹1,499 paid to Northwind Studio via UPI. A receipt is on its way.</span>
+            </div>
           </div>
-          <div class="ui" aria-hidden="true">
-            <div class="ui-top"><span>← Northwind Studio</span><span>Secure</span></div>
-            <div class="ui-amt"><small>Amount to pay</small><b>₹1,499.00</b><span>Order #NW-20418 · Ceramic mug set</span></div>
-            <div class="ui-h">Pay with</div>
-            <div class="ui-opt o1" id="opt-upi"><i>UPI</i><div>UPI<small>GPay, PhonePe, Paytm</small></div><span class="rad"></span></div>
-            <div class="ui-opt o2"><i>▭</i><div>Card<small>Visa, Mastercard, RuPay</small></div><span class="rad"></span></div>
-            <div class="ui-opt o3"><i>⌂</i><div>Netbanking<small>All major banks</small></div><span class="rad"></span></div>
-            <div class="ui-btn" id="ui-btn">Pay ₹1,499</div>
-            <div class="ui-secure">Payments are encrypted end to end</div>
-            <div class="sel-box"></div>
+
+          <div class="scn scn-fk" aria-hidden="true">
+            <div class="fk-video">
+              <span class="fk-bag"></span><span class="fk-person"></span><span class="fk-head"></span><span class="fk-shoe"></span>
+            </div>
+            <div class="fk-top"><span>‹</span><span class="fk-live">Shop the video</span><span class="fk-cart">🛒<b>1</b></span></div>
+            <div class="fk-prog"><i></i></div>
+            <span class="fk-dot d1" id="fk-dot"></span><span class="fk-dot d2"></span>
+            <div class="fk-label">Canvas sneakers<small>₹1,299 · Tap to view</small></div>
+            <div class="fk-cap"><b>@stylebyria</b> Monsoon-ready weekend fits</div>
+            <div class="fk-tray"><span><i class="t1"></i>Sneakers ₹1,299</span><span><i class="t2"></i>Tote ₹899</span></div>
+            <div class="fk-sheet">
+              <div class="fk-grab"></div>
+              <div class="fk-prod"><div class="fk-img"><span></span></div>
+                <div class="fk-info"><b>Canvas sneakers, white</b><span class="fk-rate"><em>4.3 ★</em>2,140 ratings</span>
+                  <span class="fk-price"><b>₹1,299</b><s>₹1,999</s><u>35% off</u></span></div></div>
+              <div class="fk-sizes"><small>Size (UK)</small><span>7</span><span>8</span><span id="fk-size">9</span><span>10</span></div>
+              <div class="fk-add" id="fk-add">Add to cart</div>
+              <div class="fk-back">‹ Back to the video at 0:14</div>
+            </div>
+            <div class="fk-toast"><span>✓</span>Added to cart<b>View</b></div>
           </div>
-          <div class="ok" aria-hidden="true">
-            <div class="tick"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
-            <b>Payment successful</b>
-            <span>₹1,499 paid to Northwind Studio via UPI. A receipt is on its way.</span>
+
+          <div class="scn scn-ai" aria-hidden="true">
+            <div class="ai-top"><b>Aisle</b><span>AI shopping assistant</span></div>
+            <div class="ai-chat">
+              <div class="ai-msg me"><span id="ai-typed"></span><i class="caret"></i></div>
+              <div class="ai-msg bot b1">Formal, waterproof shoes for a wedding. <b>What size?</b></div>
+              <div class="ai-chips"><span>UK 8</span><span id="ai-size">UK 9</span><span>UK 10</span></div>
+              <div class="ai-think"><i></i><i></i><i></i>Checking the catalogue</div>
+              <div class="ai-cards">
+                <div class="ai-card"><span class="ai-img a1"></span><b>Leather oxford</b><small>₹4,499 · UK 9 in stock</small><em>✓ Waterproof · product data</em></div>
+                <div class="ai-card"><span class="ai-img a2"></span><b>Chelsea boot</b><small>₹3,999 · UK 9 in stock</small><em>✓ Rain-ready · product data</em></div>
+              </div>
+            </div>
+            <div class="ai-input">Ask Aisle anything<span>↑</span></div>
           </div>
         </div>
         <div class="spec" aria-hidden="true"><b>Button / Primary</b>height <span>48</span><br>radius <span>10</span><br>label <span>Pay {amount}</span><br>states <span>5</span></div>
@@ -137,7 +178,7 @@
       <span class="label">Case studies</span>
       <div>
         <h2 id="work-title">Selected work</h2>
-        <p>Work from my time as a Junior UI Designer at Razorpay and Flipkart. Screens are recreated from memory for this portfolio, not the companies' actual UI, and each study marks what came from my work, what I extended for the portfolio, and what is proposed.</p>
+        <p>Work from my time as a Product Design Intern at Razorpay and Flipkart. Screens are recreated from memory for this portfolio, not the companies' actual UI, and each study marks what came from my work, what I extended for the portfolio, and what is proposed.</p>
       </div>
     </div>
 
@@ -147,6 +188,7 @@
           <div class="wk-top"><span class="wk-num">01</span><span class="wk-co co-rzp"><i>R</i>Razorpay · 2021–22</span></div>
           <h3>Payment Links &amp; Pages for merchants without a developer</h3>
           <p>Configuration forms, custom fields, branded pages and payment status views that turn "I need to get paid" into a link a customer trusts.</p>
+          <ul class="wk-metrics"><li><b>6+</b><span>setup steps mapped into task flows</span></li><li><b>6</b><span>roles with clear link permissions</span></li><li><b>6</b><span>money edge cases designed for</span></li></ul>
           <p class="wk-own"><span class="label">What I worked on</span>Configuration forms, custom fields, branded payer pages and status views, after mapping the merchant's 6+ setup steps into task flows.</p>
           <span class="wk-go">Read case study<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         </div>
@@ -158,6 +200,7 @@
           <div class="wk-top"><span class="wk-num">02</span><span class="wk-co co-fk"><i>F</i>Flipkart · 2022–24</span></div>
           <h3>Video-led shopping that keeps the moment connected to the product</h3>
           <p>Mobile patterns that connect a video's inspiration to product details and checkout, designed for budget phones and patchy networks.</p>
+          <ul class="wk-metrics"><li><b>6+</b><span>mobile screens for video shopping</span></li><li><b>8+</b><span>shopping journeys refined</span></li><li><b>10</b><span>edge cases designed for</span></li></ul>
           <p class="wk-own"><span class="label">What I worked on</span>Video-led shopping patterns across 6+ mobile screens, linking what a shopper sees in a video to the product page and checkout.</p>
           <span class="wk-go">Read case study<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         </div>
@@ -169,6 +212,7 @@
           <div class="wk-top"><span class="wk-num">03</span><span class="wk-co co-rzp"><i>R</i>Razorpay · 2021–22</span></div>
           <h3>Refunds &amp; settlements: one money trail a merchant can follow</h3>
           <p>Organising payments, refunds and settlements into dashboard layouts so routine money questions take one place to answer, not three.</p>
+          <ul class="wk-metrics"><li><b>12+</b><span>merchant dashboard screens</span></li><li><b>3</b><span>money questions, one place to answer</span></li><li><b>6</b><span>roles with clear money permissions</span></li></ul>
           <p class="wk-own"><span class="label">What I worked on</span>Dashboard layouts for refunds, settlements and reconciliation, part of the 12+ merchant dashboard screens I designed.</p>
           <span class="wk-go">Read case study<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         </div>
@@ -183,15 +227,15 @@
     <div class="concepts">
       <a class="cc rv" href="case-studies/aisle-ai-shopping-assistant/">
         <div class="cc-img"><img src="assets/images/case-studies/aisle-ai-shopping-assistant/kv-card.webp" width="1600" height="1000" alt="Aisle: an AI shopping assistant answering a shopper's request with product picks" loading="lazy"></div>
-        <div class="cc-body"><span class="label">Concept · AI shopping</span><h4>Aisle, an AI shopping assistant</h4><p>From a sentence like "shoes for a wedding in the rain" to a confident choice, with the catalogue, not the model, deciding what's true.</p><span class="wk-go">Read<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+        <div class="cc-body"><span class="label">Concept · AI shopping</span><h4>Aisle, an AI shopping assistant</h4><p>From a sentence like "shoes for a wedding in the rain" to a confident choice, with the catalogue, not the model, deciding what's true.</p><p class="cc-metrics"><b>1</b> clarifying question · <b>3</b> recovery paths · every claim from the catalogue</p><span class="wk-go">Read<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
       </a>
       <a class="cc rv" href="case-studies/checkout-accessibility-audit/">
         <div class="cc-img"><img src="assets/images/case-studies/checkout-accessibility-audit/kv-card.webp" width="1600" height="1000" alt="Checkout accessibility audit: annotated checkout form before and after fixes" loading="lazy"></div>
-        <div class="cc-body"><span class="label">Concept · Accessibility</span><h4>Checkout, designed for everyone</h4><p>A WCAG 2.2 pattern study of a fictional three-step checkout, built from failures common on real stores, with every finding checked by hand.</p><span class="wk-go">Read<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+        <div class="cc-body"><span class="label">Concept · Accessibility</span><h4>Checkout, designed for everyone</h4><p>A WCAG 2.2 pattern study of a fictional three-step checkout, built from failures common on real stores, with every finding checked by hand.</p><p class="cc-metrics"><b>18</b> patterns rated · <b>8</b> fixes ranked · WCAG 2.2</p><span class="wk-go">Read<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
       </a>
       <a class="cc rv" href="case-studies/clearcharge-card-disputes/">
         <div class="cc-img"><img src="assets/images/case-studies/clearcharge/kv-card.webp" width="1600" height="1000" alt="Clearcharge: a card dispute flow with a dated timeline" loading="lazy"></div>
-        <div class="cc-body"><span class="label">Concept · Fintech</span><h4>Clearcharge, card disputes</h4><p>Turning "what is this charge?" into a dated promise, using the timelines the law already sets.</p><span class="wk-go">Read<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+        <div class="cc-body"><span class="label">Concept · Fintech</span><h4>Clearcharge, card disputes</h4><p>Turning "what is this charge?" into a dated promise, using the timelines the law already sets.</p><p class="cc-metrics"><b>5</b> triage choices · <b>4</b> rules for what the AI may do · Reg E dates on screen</p><span class="wk-go">Read<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
       </a>
     </div>
   </div>
@@ -216,28 +260,22 @@
         <div class="xp" aria-labelledby="xp-title">
           <h3 id="xp-title">Experience</h3>
           <div class="xp-row">
+            <span class="xp-when">2024 – 2026</span>
+            <div class="xp-what">
+              <h4>Pace University <span>· Student Assistant · New York</span></h4>
+            </div>
+          </div>
+          <div class="xp-row">
             <span class="xp-when">Jul 2022 – Jun 2024</span>
             <div class="xp-what">
-              <h4>Flipkart <span>· Junior UI Designer · India</span></h4>
-              <ul>
-                <li>Redesigned homepage, search, category and product pages across 25+ mobile and web screens.</li>
-                <li>Refined search, filters, sorting and comparison, using customer feedback and usability evaluations across 8+ shopping journeys.</li>
-                <li>Designed video-led shopping patterns across 6+ screens; contributed to conversational shopping and AI-assisted explorations (2023–24).</li>
-                <li>Documented 30+ reusable components with senior designers and frontend engineers.</li>
-              </ul>
+              <h4>Flipkart <span>· Product Design Intern · India</span></h4>
             </div>
             <a class="xp-link" href="case-studies/flipkart-video-shopping/">Case study →</a>
           </div>
           <div class="xp-row">
             <span class="xp-when">Jul 2021 – Jun 2022</span>
             <div class="xp-what">
-              <h4>Razorpay <span>· Junior UI Designer · India</span></h4>
-              <ul>
-                <li>Designed merchant payment management interfaces across 12+ dashboard screens.</li>
-                <li>Refined checkout: method selection, forms, validation, errors and confirmation across three checkout stages.</li>
-                <li>Designed Payment Links and Payment Pages: configuration forms, custom fields, branded layouts, status views; mapped 6+ setup steps.</li>
-                <li>Structured refunds, settlements and reconciliation into dashboard layouts.</li>
-              </ul>
+              <h4>Razorpay <span>· Product Design Intern · India</span></h4>
             </div>
             <a class="xp-link" href="case-studies/razorpay-payment-links/">Case studies →</a>
           </div>
@@ -285,7 +323,7 @@
 <footer class="footer">
   <div class="wrap">
     <span>© 2026 Ameya Khodaskar</span>
-    <span>Designed in Figma, built by hand. <a href="#home">Back to top ↑</a></span>
+    <span><a href="#home">Back to top ↑</a></span>
   </div>
 </footer>
 
