@@ -55,7 +55,7 @@
       <span class="label">Video commerce · Android + iOS</span>
     </div>
     <h1>From “I want that” to the product, <em>without</em> losing the video</h1>
-    <p class="cs-sum">Short videos made people want a product, then sent them off to search for it. At Flipkart I designed video-led shopping patterns: products tagged in the video, a sheet that pauses the video instead of closing it, and a product page that remembers where the item was seen.</p>
+    <p class="cs-sum">Short videos made people want a product, then sent them off to search for it. At Flipkart I designed video-led shopping patterns: products tagged in the video, a sheet that pauses the video instead of closing it, and a product page that remembers where the item was seen. The flow scored about 79 on a SUS study the PM ran. For this study I extended the work to gestures, slow networks and edge cases.</p>
     <dl class="tldr">
       <div><dt>Problem</dt><dd>Shoppers saw a product in a video, then had to leave the video, search for it and guess which listing matched.</dd></div>
       <div><dt>What I owned</dt><dd>Designing video-led shopping patterns across 6+ screens, and refining discovery flows using customer feedback and usability evaluations across 8+ journeys.</dd></div>
@@ -68,20 +68,19 @@
       <div><dt>Tools</dt><dd>Figma (wireframes, prototypes)</dd></div>
     </dl>
     <figure class="cs-cover"><img src="../../assets/images/case-studies/flipkart-video-shopping/kv.webp" width="2400" height="1500" alt="Three Flipkart-style phone screens: a shoppable video with product tags and a product tray, a product sheet over the paused video with size M selected, and a product page linking back to the video" data-zoom></figure>
-    <p class="nda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Screens are recreated from memory for this portfolio. They are not Flipkart's actual UI, and all data is fictional.</p>
+    <p class="nda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Screens are recreated from memory for this portfolio. They are not Flipkart's actual UI, and all data is fictional. The tags, tray, sheet and product page come from my work, and the SUS score is real team data; gestures, network states and edge cases were added for this study.</p>
     <p class="src-key"><span>How to read this study:</span><span class="src s-work">From my work</span><span class="src s-ext">Extended for this study</span><span class="src s-prop">Proposed</span></p>
   </div>
 </section>
 
 <nav class="phase-rail" aria-label="Case study sections">
   <div class="wrap">
-    <a href="#problem" data-phase="problem">The problem</a>
-    <a href="#tradeoffs" data-phase="tradeoffs">Trade-offs</a>
-    <a href="#screens" data-phase="screens">Screens</a>
+    <a href="#lost" data-phase="lost">Watch, leave, search</a>
+    <a href="#keep" data-phase="keep">Keep the video</a>
     <a href="#pdp" data-phase="pdp">Product page</a>
-    <a href="#gestures" data-phase="gestures">Gestures</a>
-    <a href="#edge" data-phase="edge">Edge cases</a>
-    <a href="#measure" data-phase="measure">Measuring it</a>
+    <a href="#extended" data-phase="extended">Phones, gestures, edge cases</a>
+    <a href="#measure" data-phase="measure">What we measured</a>
+    <a href="#learned" data-phase="learned">What I learned</a>
   </div>
   <div class="rail-progress"><i></i></div>
 </nav>
@@ -89,151 +88,83 @@
 <div class="cs-body">
 <div class="wrap">
 
-
-    <div class="blk" id="problem">
-      <span class="blk-tag">Problem<span class="src s-work">From my work</span></span>
+    <div class="blk" id="lost">
+      <span class="blk-tag">The old path<span class="src s-work">From my work</span></span>
       <div>
-        <h2>Watching a video, then searching for what was in it</h2>
-        <p>The old path: watch, leave the video, search, guess which listing matches, and land on a product page with the video gone. Each step was a chance to lose the shopper and the context that made them want the product.</p>
-        <p>I worked on refining discovery flows across 8+ shopping journeys, using customer feedback and usability evaluations I took part in. Video entry points were one of those journeys.</p>
+        <h2>Shoppers watched, left the video, searched and guessed</h2>
+        <p><strong>Short videos made people want a product, then sent them off to search for it.</strong> The old path was: watch, leave the video, search, guess which listing matches, and land on a product page with the video gone. Each step was a chance to lose the shopper and the context that made them want the product.</p>
+        <p>At Flipkart I worked on refining discovery flows across 8+ shopping journeys, using customer feedback and usability evaluations I took part in. Video entry points were one of those journeys, and I designed the video-led shopping patterns across 6+ screens with senior designers, PMs and engineers.</p>
+        <div class="ba-pair">
+          <figure><img src="../../assets/images/case-studies/flipkart-video-shopping/before-tag.webp" width="960" height="1880" alt="Before: a video whose caption tells viewers to search for the jacket, with no product link" data-zoom loading="lazy"><span class="ba-tag b">Before</span></figure>
+          <figure><img src="../../assets/images/case-studies/flipkart-video-shopping/after-tag.webp" width="960" height="1880" alt="After: tapping the tag pauses the video and opens a product sheet with price, colour as seen, size L worn and Add to cart" data-zoom loading="lazy"><span class="ba-tag a">After</span></figure>
+        </div>
+        <p class="ba-cap">Recreated. Before, the caption was the only link (“search black biker jacket”). After, one tap on the tag opens the exact item over the paused video.</p>
       </div>
     </div>
 
-    <div class="blk">
-      <span class="blk-tag">Reading<span class="src s-ext">Extended for this study</span></span>
+    <div class="blk" id="keep">
+      <span class="blk-tag">Keeping the video<span class="src s-work">From my work</span></span>
+      <div class="wide">
+        <h2>The video was the reason to buy, so the product had to open without closing it</h2>
+        <p><strong>Every choice in the pattern came back to one constraint: the shopper must not lose the video.</strong> A buy button alone would still pull people out of it.</p>
+        <p>For where product details open, there were three options. Going straight to the product page ends the video. Showing details over the playing video is hard to read. I chose a sheet over the paused video, where closing it resumes at the same second. The cost is room: the sheet only answers quick questions like price, colour, size and fit, and deeper details sit behind “View full product details”.</p>
+        <p>The second constraint was that items move in the frame. A single “Shop” button would leave people guessing which product it meant, and tags on their own move and get missed. So every product has a tag on the item and a place in a tray that lists every product in the video. The tray costs some video area, so it sits low, under the caption. When a video has many items, the list adds a timeline, marks the item on screen now, and keeps sold-out products listed but demoted.</p>
+        <div class="fig-row" style="--n:3">
+          <figure class="fig"><img src="../../assets/images/case-studies/flipkart-video-shopping/j1.webp" width="960" height="1880" alt="Shoppable video feed with tags on a beanie and a denim overshirt and a tray reading 3 products in this video" data-zoom loading="lazy"><figcaption><b>Tags and tray.</b> Every product in the video, in one place.</figcaption></figure>
+          <figure class="fig"><img src="../../assets/images/case-studies/flipkart-video-shopping/j2.webp" width="960" height="1880" alt="Product sheet over the video paused at 0:14, with colour, size M worn in the video, fit note and delivery" data-zoom loading="lazy"><figcaption><b>Sheet over the paused video.</b> Price, size and fit.</figcaption></figure>
+          <figure class="fig"><img src="../../assets/images/case-studies/flipkart-video-shopping/j5.webp" width="960" height="1880" alt="List of 4 products in a video with a timeline, the item on screen now highlighted and a sold-out item demoted" data-zoom loading="lazy"><figcaption><b>Many items.</b> Timeline and “on screen now”.</figcaption></figure>
+        </div>
+      </div>
+    </div>
+
+    <div class="blk" id="pdp">
+      <span class="blk-tag">Product page<span class="src s-work">From my work</span></span>
       <div>
-        <h2>Read while extending this study</h2>
+        <h2>A product page that remembers where the item was seen</h2>
+        <p><strong>When shoppers did open the full product page, it had to carry the video's context with it.</strong> Before, searching “black biker jacket” landed on a tan lookalike, no size was chosen, and the video was gone.</p>
+        <p>The new page opens on the item and colour seen, keeps the size, and has a “Seen in a video” card that links back to the clip. After adding to cart, the shopper is back in the video with the rest of the look. Suggestions use the video first, then the cart, and always show a reason; generic “similar products” were set aside, and the cost was fewer suggestions, each easier to trust.</p>
+        <div class="ba-pair">
+          <figure><img src="../../assets/images/case-studies/flipkart-video-shopping/before-pdp.webp" width="960" height="1880" alt="Before: search for a black biker jacket lands on a tan corduroy lookalike with no size chosen and generic similar products" data-zoom loading="lazy"><span class="ba-tag b">Before</span></figure>
+          <figure><img src="../../assets/images/case-studies/flipkart-video-shopping/after-pdp.webp" width="960" height="1880" alt="After: product page with a Seen in a video card, size L carried over and Styled with in this video" data-zoom loading="lazy"><span class="ba-tag a">After</span></figure>
+        </div>
+        <p class="ba-cap">Recreated screens.</p>
+      </div>
+    </div>
+
+    <div class="blk" id="extended">
+      <span class="blk-tag">Off the happy path<span class="src s-ext">Extended for this study</span></span>
+      <div class="wide">
+        <h2>Budget phones, a feed with five gestures, and ten edge cases</h2>
+        <p><strong>Everything in this section goes beyond the screens I worked on at Flipkart; I extended it for this portfolio.</strong> Every new tap on a video feed competes with one people already know, so I wrote rules for what each gesture does in each state. With the product sheet open, the video is paused at the exact second, vertical drag resizes or dismisses the sheet, and Back closes the sheet and resumes.</p>
+        <figure class="fig"><img src="../../assets/images/case-studies/flipkart-video-shopping/gestures.webp" width="2400" height="1500" alt="Gesture map: the feed with zones for vertical swipe, tap, double-tap, long-press and edge swipe, plus tag taps and the tray, next to four conflict rules" data-zoom loading="lazy"><figcaption><b>Gesture map.</b> Five existing gestures, two added for shopping.</figcaption></figure>
+        <p>Many shoppers browse on entry-level Android phones over mobile data. I'd load text and prices first, the video's opening seconds when idle, and product images only on intent. With data saver on, nothing autoplays and the video's size is shown before play; offline, the sheet marks details as “may have changed”.</p>
+        <p>Most trust problems here aren't visual: a tag pointing at the wrong colour, a sale price frozen into an old video, a delisted product still tagged. So tags store the variant seen but never a price or stock, which are always read live. Out of ten edge cases, the ones that matter most: the size worn in the video is sold out (nearest sizes and “Notify me”), the product is delisted after posting (the tag disappears and the video plays on), and a screen reader is on (autoplay off, tags exposed as a “Products (n)” button).</p>
+      </div>
+    </div>
+
+    <div class="blk" id="measure">
+      <span class="blk-tag">What we measured</span>
+      <div>
+        <h2>A usability score from the team, and what I'd track next</h2>
+        <p><strong>The video shopping flow scored about 79 on the System Usability Scale, which runs from 0 to 100.</strong> This is real data from the team: the PM ran the SUS study, not me. There is no earlier score to compare it with, so I don't claim it as an improvement.</p>
+        <p>What I'd track next, as targets <span class="src s-prop">Proposed</span>:</p>
         <ul>
-          <li><a href="https://www.nngroup.com/articles/bottom-sheet/" target="_blank" rel="noopener">NN/g: Bottom sheets</a>. Advises against putting a full product-detail page in a sheet, which supports keeping the sheet to quick questions.</li>
-          <li><a href="https://www.nngroup.com/articles/contextual-swipe/" target="_blank" rel="noopener">NN/g: Contextual swipe</a>. Hidden gestures need a visible equivalent.</li>
-          <li><a href="https://baymard.com/research/product-page" target="_blank" rel="noopener">Baymard: Product page UX</a>. Treats product video as something users must be able to control.</li>
-          <li><a href="https://developer.android.com/training/basics/network-ops/data-saver" target="_blank" rel="noopener">Android Developers: Data Saver</a>. Apps should limit data use on metered networks.</li>
+          <li>Video-to-product tap rate: the share of video views with at least one tag or tray tap, from product events. It shows whether shoppers can find what they saw.</li>
+          <li>Return-to-video rate: the share of sheet closes followed by the same video resuming. It tests whether the video really is kept.</li>
+          <li>Wrong-variant taps, as a guardrail: sheet opens where the shopper switches colour within seconds. It flags tags pointing at the wrong item.</li>
         </ul>
+        <p>I'd count a purchase as video-driven only when it follows a tag or tray tap in the same session, so the numbers aren't over-credited. I'd roll out by category, starting with home decor, which rarely has a size problem, and bringing in apparel once wrong-variant taps and returns stay low.</p>
       </div>
     </div>
 
-
-    <div class="blk" id="tradeoffs"><span class="blk-tag">Trade-offs<span class="src s-ext">Extended for this study</span></span><div>
-      <h2>Three choices in the pattern, and what each cost</h2>
-      <p class="quote">How might we take shoppers from a product they saw in a video to everything they need to buy it, without losing the video?</p>
-      <p>A buy button alone would still pull people out of the video. For this study, I wrote down the reasoning behind the main choices.</p>
-      <div class="tbl-wrap"><table class="tbl">
-        <thead><tr><th>Decision</th><th>Chose</th><th>Rejected</th><th>Gave up</th></tr></thead>
-        <tbody>
-          <tr><td>Where product details open</td><td><span class="chip ok">Chosen</span> A sheet over the paused video; closing resumes at the same second</td><td><span class="chip no">No</span> Straight to the product page (ends the video); details over the playing video (hard to read)</td><td>Room. Deeper details sit behind “View full product details”.</td></tr>
-          <tr><td>How products are found</td><td><span class="chip ok">Chosen</span> A tag on the item plus a tray listing every product</td><td><span class="chip no">No</span> One “Shop” button (still guessing); tags only (they move and get missed)</td><td>Some video area. The tray sits low, under the caption.</td></tr>
-          <tr><td>What recommendations use</td><td><span class="chip ok">Chosen</span> The video first, then the cart, always with a reason</td><td><span class="chip no">No</span> Generic “similar products”; no suggestions at all</td><td>Volume. Fewer suggestions, each easier to trust.</td></tr>
-        </tbody>
-      </table></div>
-    </div></div>
-
-
-    <div class="blk" id="screens"><span class="blk-tag">Screens<span class="src s-work">From my work</span></span><div class="wide">
-      <h2>The journey, screen by screen</h2>
-      <div class="fig-row" style="--n:5">
-        <figure class="fig"><img src="../../assets/images/case-studies/flipkart-video-shopping/j1.webp" width="960" height="1880" alt="Shoppable video feed with tags on a beanie and a denim overshirt and a tray reading 3 products in this video" data-zoom loading="lazy"><figcaption><b>1 · Discover.</b> Tags on the items, every product in the tray.</figcaption></figure>
-        <figure class="fig"><img src="../../assets/images/case-studies/flipkart-video-shopping/j2.webp" width="960" height="1880" alt="Product sheet over the video paused at 0:14, with colour, size M worn in the video, fit note and delivery" data-zoom loading="lazy"><figcaption><b>2 · Decide.</b> Price, size and fit over the paused video.</figcaption></figure>
-        <figure class="fig"><img src="../../assets/images/case-studies/flipkart-video-shopping/j3.webp" width="960" height="1880" alt="Product page with a Seen in a video card linking back to the clip, and size M carried over" data-zoom loading="lazy"><figcaption><b>3 · Evaluate.</b> The product page remembers the video.</figcaption></figure>
-        <figure class="fig"><img src="../../assets/images/case-studies/flipkart-video-shopping/j4.webp" width="960" height="1880" alt="Video resumed with an Added to cart toast and Complete the look suggestions, each with a reason label" data-zoom loading="lazy"><figcaption><b>4 · Continue.</b> Added, back in the video, with the rest of the look.</figcaption></figure>
-        <figure class="fig"><img src="../../assets/images/case-studies/flipkart-video-shopping/j5.webp" width="960" height="1880" alt="List of 4 products in a video with a timeline, the item on screen now highlighted and a sold-out item demoted" data-zoom loading="lazy"><figcaption><b>5 · Many items.</b> Timeline, “on screen now”, sold-out kept but demoted.</figcaption></figure>
+    <div class="blk" id="learned">
+      <span class="blk-tag">What I learned</span>
+      <div>
+        <h2>What I'd carry forward</h2>
+        <p><strong>The video was the reason to buy, so keeping it on screen shaped almost every other choice.</strong> Writing this study also showed me how many trust problems sit in the content rather than the screens, and how much a written gesture table helps when several interactions share one surface.</p>
+        <p>Alongside the video work I contributed to conversational shopping and AI-assisted explorations (2023–24). They were explorations, not shipped features, and my concept <a href="../aisle-ai-shopping-assistant/">Aisle</a> continues that thinking.</p>
       </div>
-      <h3>From the video to the product, before and after</h3>
-      <div class="ba-pair">
-        <figure><img src="../../assets/images/case-studies/flipkart-video-shopping/before-tag.webp" width="960" height="1880" alt="Before: a video whose caption tells viewers to search for the jacket, with no product link" data-zoom loading="lazy"><span class="ba-tag b">Before</span></figure>
-        <figure><img src="../../assets/images/case-studies/flipkart-video-shopping/after-tag.webp" width="960" height="1880" alt="After: tapping the tag pauses the video and opens a product sheet with price, colour as seen, size L worn and Add to cart" data-zoom loading="lazy"><span class="ba-tag a">After</span></figure>
-      </div>
-      <p class="ba-cap">Recreated. Before, the caption was the only link (“search black biker jacket”). After, one tap on the tag opens the exact item over the paused video.</p>
-    </div></div>
-
-    <div class="blk" id="pdp"><span class="blk-tag">Product page<span class="src s-work">From my work</span></span><div>
-      <h2>The product page, before and after</h2>
-      <div class="ba-pair">
-        <figure><img src="../../assets/images/case-studies/flipkart-video-shopping/before-pdp.webp" width="960" height="1880" alt="Before: search for a black biker jacket lands on a tan corduroy lookalike with no size chosen and generic similar products" data-zoom loading="lazy"><span class="ba-tag b">Before</span></figure>
-        <figure><img src="../../assets/images/case-studies/flipkart-video-shopping/after-pdp.webp" width="960" height="1880" alt="After: product page with a Seen in a video card, size L carried over and Styled with in this video" data-zoom loading="lazy"><span class="ba-tag a">After</span></figure>
-      </div>
-      <p class="ba-cap">Recreated. Before, searching “black biker jacket” landed on a tan lookalike and the video was gone. After, the page opens on the item and colour seen, keeps the size, and links back to the clip.</p>
-    </div></div>
-
-    <div class="blk"><span class="blk-tag">Content and suggestions<span class="src s-ext">Extended for this study</span></span><div>
-      <h2>What the content had to carry</h2>
-      <p>Most trust problems here aren't visual: a tag pointing at the wrong colour, a sale price frozen into an old video, a delisted product still tagged. For this study, I listed what each tag would need:</p>
-      <ul>
-        <li>start and end times, and an anchor that follows the item in the frame;</li>
-        <li>the variant seen (colour, size worn), kept separate from the product;</li>
-        <li>no price or stock stored on the video, so both are always read live;</li>
-        <li>the creator's height and size worn, as a fit reference;</li>
-        <li>a paid-partnership flag, so sponsored looks are labelled.</li>
-      </ul>
-      <p>Suggestions after a video follow the same idea. I'd use the strongest signal that can be explained: other items in the same look (“Styled with in this video”), then what was just added, then the creator's other looks, then browsing history. A suggestion without a reason isn't shown, and nothing out of stock in the likely size is suggested.</p>
-    </div></div>
-
-    <div class="blk"><span class="blk-tag">Explorations<span class="src s-work">From my work</span></span><div>
-      <h2>Conversational shopping and AI-assisted explorations</h2>
-      <p>Alongside the video work, I contributed to conversational shopping and AI-assisted explorations (2023–24). They were explorations, not shipped features. My concept <a href="../aisle-ai-shopping-assistant/">Aisle</a> continues this thinking.</p>
-    </div></div>
-
-
-    <div class="blk" id="gestures"><span class="blk-tag">Gestures<span class="src s-ext">Extended for this study</span></span><div class="wide">
-      <h2>Adding shopping taps to a feed that already had five gestures</h2>
-      <p>Every new tap on a video feed competes with one people already know. These are the rules I'd give design and engineering for what each gesture does in each state.</p>
-      <figure class="fig"><img src="../../assets/images/case-studies/flipkart-video-shopping/gestures.webp" width="2400" height="1500" alt="Gesture map: the feed with zones for vertical swipe, tap, double-tap, long-press and edge swipe, plus tag taps and the tray, next to four conflict rules" data-zoom loading="lazy"><figcaption><b>Gesture map.</b> Five existing gestures, two added for shopping.</figcaption></figure>
-      <div class="tbl-wrap"><table class="tbl">
-        <thead><tr><th>State</th><th>Video</th><th>Vertical drag</th><th>Back</th></tr></thead>
-        <tbody>
-          <tr><td>Feed, playing</td><td>Autoplays; muted until first unmute</td><td>Next / previous video</td><td>Leaves the feed</td></tr>
-          <tr><td>Paused by tap</td><td>Paused, scrubber and tag markers shown</td><td>Next / previous video</td><td>Resumes, then leaves</td></tr>
-          <tr><td>Product sheet open</td><td>Paused at the exact second; sound ducked</td><td>Resizes or dismisses the sheet; feed locked</td><td>Closes the sheet and resumes</td></tr>
-          <tr><td>Product page</td><td>Stopped; position saved</td><td>Scrolls the page</td><td>Same video, same second</td></tr>
-          <tr><td>Shop-the-look sizes</td><td>Paused</td><td>Scrolls the item list</td><td>Back one step, choices kept</td></tr>
-        </tbody>
-      </table></div>
-    </div></div>
-
-    <div class="blk"><span class="blk-tag">Slow networks<span class="src s-ext">Extended for this study</span></span><div class="wide">
-      <h2>Loading order on budget phones and patchy data</h2>
-      <p>Many shoppers browse on entry-level Android phones over mobile data. I'd load text and prices first, the video's opening seconds when idle, and product images only on intent. On a slow connection the poster shows first and products load as text; with data saver on, nothing autoplays and the video's size is shown before play; offline, the frame stays and the sheet marks details as “may have changed”.</p>
-      <figure class="fig"><img src="../../assets/images/case-studies/flipkart-video-shopping/network.webp" width="2400" height="1640" alt="Three states: slow network with products listed before the video loads, data saver with Tap to play about 3 MB, and an offline product sheet warning that price and stock may have changed" data-zoom loading="lazy"><figcaption><b>Low-network states.</b> Striped placeholders mean “not loaded yet”, not “missing”.</figcaption></figure>
-    </div></div>
-
-    <div class="blk" id="edge"><span class="blk-tag">Edge cases<span class="src s-ext">Extended for this study</span></span><div class="wide">
-      <h2>Ten cases outside the happy path</h2>
-      <div class="tbl-wrap"><table class="tbl">
-        <thead><tr><th>#</th><th>Case</th><th>Behaviour</th></tr></thead>
-        <tbody>
-          <tr><td>01</td><td>Size worn in the video is sold out</td><td>Chip struck through; nearest sizes selectable; “Notify me”</td></tr>
-          <tr><td>02</td><td>Tagged product out of stock</td><td>Stays listed, demoted, with “2 similar”; left out of Shop the look</td></tr>
-          <tr><td>03</td><td>Product delisted after posting</td><td>Tag disappears; video plays on; count updates</td></tr>
-          <tr><td>04</td><td>Price changed since the video was made</td><td>Live price only; the video never shows a price</td></tr>
-          <tr><td>05</td><td>Video has no tagged products</td><td>No tray, no shop button</td></tr>
-          <tr><td>06</td><td>Item leaves the frame during a tap</td><td>1-second grace on the tag's hit area</td></tr>
-          <tr><td>07</td><td>No delivery to the pincode</td><td>Shown before Add to cart, with Change</td></tr>
-          <tr><td>08</td><td>Network drops with the sheet open</td><td>Details marked “may have changed”; add retries on reconnect</td></tr>
-          <tr><td>09</td><td>Shopper not logged in</td><td>Item held; login over the video; returns to the same second</td></tr>
-          <tr><td>10</td><td>Screen reader on</td><td>Autoplay off; tags exposed as a “Products (n)” button with time windows</td></tr>
-        </tbody>
-      </table></div>
-    </div></div>
-
-
-    <div class="blk"><span class="blk-tag">Rollout<span class="src s-prop">Proposed</span></span><div>
-      <h2>Rolling out by category, simplest fit first</h2>
-      <p>Home decor rarely has a size problem; apparel almost always does. I'd start with single-product videos in home and accessories, add multi-product lists for footwear and bags, then bring in the variant seen and creator size for apparel, and turn on Shop the look and the full set of suggestions last. Each stage would move on only if wrong-variant taps and returns stay low.</p>
-    </div></div>
-
-    <div class="blk" id="measure"><span class="blk-tag">Measuring it<span class="src s-prop">Proposed</span></span><div>
-      <h2>How I'd know it worked</h2>
-      <ul>
-        <li>Video-to-product tap rate: the share of video views with at least one tag or tray tap. It shows whether shoppers can find what they saw.</li>
-        <li>Return-to-video rate: the share of sheet closes followed by the same video resuming. It tests whether the video really is kept.</li>
-        <li>Wrong-variant taps, as a guardrail: sheet opens where the shopper switches colour within seconds. It flags tags pointing at the wrong item.</li>
-      </ul>
-      <p>I'd count a purchase as video-driven only when it follows a tag or tray tap in the same session, and report later or view-only purchases separately, so the numbers aren't over-credited.</p>
-    </div></div>
-
-    <div class="blk"><span class="blk-tag">Reflection<span class="src s-ext">Extended for this study</span></span><div>
-      <h2>What I'd carry forward</h2>
-      <p>The video was the reason to buy, so keeping it on screen shaped almost every other choice. Writing this study also showed me how many trust problems sit in the content rather than the screens, and how much a written gesture table helps when several interactions share one surface.</p>
-    </div></div>
+    </div>
 
   <nav class="next" aria-label="Next case study"><a href="../razorpay-refunds-settlements/"><div><span class="label">Next case study</span><b>Refunds &amp; settlements</b></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></nav>
 </div>
