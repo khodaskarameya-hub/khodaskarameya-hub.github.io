@@ -55,7 +55,7 @@
       <span class="label">Merchant dashboard · Web</span>
     </div>
     <h1>Refunds &amp; settlements: answering <em>where did my money go?</em></h1>
-    <p class="cs-sum">Payments, refunds and settlements lived in separate tabs, so a merchant could see that money arrived but not what happened to it next. At Razorpay I structured refunds, settlements and reconciliation into dashboard layouts. For this study I extended that work into a full money trail, refund states, roles and a reconciliation view.</p>
+    <p class="cs-sum">Payments, refunds and settlements lived in separate tabs, so a merchant could see that money arrived but not what happened to it next. At Razorpay I structured refunds, settlements and reconciliation into dashboard layouts: a money trail on every payment, a refund date the merchant can read to a customer, and a settlement that adds up to the bank credit. For this study I extended that work into refund states, roles and a month-end reconciliation view.</p>
     <dl class="tldr">
       <div><dt>Problem</dt><dd>Merchants couldn't easily tell whether a payment was refunded, which settlement it landed in, or why a bank credit was lower than sales.</dd></div>
       <div><dt>What I owned</dt><dd>As a product design intern, I structured refunds, settlements and reconciliation into dashboard layouts across 12+ merchant payment management screens.</dd></div>
@@ -68,20 +68,19 @@
       <div><dt>Tools</dt><dd>Figma, FigJam</dd></div>
     </dl>
     <figure class="cs-cover"><img src="../../assets/images/case-studies/razorpay-refunds-settlements/kv.webp" width="2400" height="1500" alt="Razorpay merchant dashboard Payments list with a money trail column, and a side panel tracing one payment from capture through fees, settlement and a partial refund" data-zoom></figure>
-    <p class="nda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Screens are recreated from memory for this portfolio. They are not Razorpay's actual UI, and all data is fictional.</p>
+    <p class="nda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Screens are recreated from memory for this portfolio. They are not Razorpay's actual UI, and all data is fictional. The money trail column, refund date and settlement breakdown come from my work; refund states, roles and reconciliation were added for this study.</p>
     <p class="src-key"><span>How to read this study:</span><span class="src s-work">From my work</span><span class="src s-ext">Extended for this study</span><span class="src s-prop">Proposed</span></p>
   </div>
 </section>
 
 <nav class="phase-rail" aria-label="Case study sections">
   <div class="wrap">
-    <a href="#questions" data-phase="questions">Money questions</a>
     <a href="#trail" data-phase="trail">Money trail</a>
-    <a href="#layout" data-phase="layout">Layout choices</a>
-    <a href="#roles" data-phase="roles">Roles</a>
-    <a href="#states" data-phase="states">Refund states</a>
-    <a href="#recon" data-phase="recon">Reconciliation</a>
-    <a href="#edge" data-phase="edge">Edge cases</a>
+    <a href="#refund" data-phase="refund">Refund date</a>
+    <a href="#settlement" data-phase="settlement">Settlement</a>
+    <a href="#extended" data-phase="extended">Off the happy path</a>
+    <a href="#measure" data-phase="measure">What I'd track</a>
+    <a href="#learned" data-phase="learned">What I learned</a>
   </div>
   <div class="rail-progress"><i></i></div>
 </nav>
@@ -89,117 +88,23 @@
 <div class="cs-body">
 <div class="wrap">
 
-
-    <div class="blk" id="questions">
-      <span class="blk-tag">Overview<span class="src s-work">From my work</span></span>
-      <div>
-        <h2>Three money questions, three places to look</h2>
-        <p>Merchants open the dashboard to check a payment, refund a customer and confirm the money reached their bank. All three jobs touch the same payment, but the answers sat in different tabs:</p>
-        <ul>
-          <li>"Did this payment go through, and what happened after?" meant finding the payment, then looking up refunds and settlements separately.</li>
-          <li>"Where is the refund I issued?" got a technical status, when the customer on the phone wanted a date.</li>
-          <li>"Why is today's bank credit lower than my sales?" meant downloading a report and matching IDs in a spreadsheet.</li>
-        </ul>
-        <p>I worked on merchant payment management interfaces across 12+ dashboard screens, and structured refunds, settlements and reconciliation into dashboard layouts with senior designers, PMs and engineers.</p>
-      </div>
-    </div>
-
     <div class="blk" id="trail">
-      <span class="blk-tag">Money model<span class="src s-ext">Extended for this study</span></span>
+      <span class="blk-tag">Money trail<span class="src s-work">From my work</span></span>
       <div class="wide">
-        <h2>The money trail, from payment to bank credit</h2>
-        <p>For this study, I drew the chain behind every money question. A payment is captured, fees and GST are charged on it, it may be refunded once or several times or held for a dispute, and it lands in a settlement batch that becomes one bank transfer with one UTR.</p>
-        <figure class="fig"><img src="../../assets/images/case-studies/razorpay-refunds-settlements/money-trail.webp" width="2400" height="960" alt="Diagram of the money trail: payment, capture, refund, settlement and bank credit, each with an example ID and amount, the dashboard screen that owns it, and the deductions that happen along the way, grouped under the three merchant questions" data-zoom loading="lazy"><figcaption><b>The money trail.</b> Each object has one home screen, and every screen links one step back and one step forward.</figcaption></figure>
+        <h2>One payment, three tabs, and no line between them</h2>
+        <p><strong>Every money question a merchant asked was about one payment, but the answers sat in different tabs.</strong> Merchants open the dashboard to check a payment, refund a customer and confirm the money reached their bank. All three jobs touch the same payment.</p>
+        <p>"Did this payment go through, and what happened after?" meant finding the payment, then looking up refunds and settlements separately. "Where is the refund I issued?" got a technical status, when the customer on the phone wanted a date. "Why is today's bank credit lower than my sales?" meant downloading a report and matching IDs in a spreadsheet.</p>
+        <figure class="fig"><img src="../../assets/images/case-studies/razorpay-refunds-settlements/money-trail.webp" width="2400" height="960" alt="Diagram of the money trail: payment, capture, refund, settlement and bank credit, each with an example ID and amount, the dashboard screen that owns it, and the deductions that happen along the way, grouped under the three merchant questions" data-zoom loading="lazy"><figcaption><b>The money trail, drawn for this study.</b> A payment is captured, fees and GST are charged on it, it may be refunded or held for a dispute, and it lands in a settlement batch that becomes one bank transfer with one UTR.</figcaption></figure>
+        <p>At Razorpay I worked on merchant payment management interfaces across 12+ dashboard screens, and structured refunds, settlements and reconciliation into dashboard layouts with senior designers, PMs and engineers. The first layout decision was where a payment's afterlife should appear. Separate tabs per object was what merchants already had, and a full timeline in the list was too tall to scan. I chose a one-line money trail column on every payment ("Settled 14 Mar", "Refund pending"), with the full timeline in the detail panel.</p>
       </div>
     </div>
 
-    <div class="blk">
-      <span class="blk-tag">Reading<span class="src s-ext">Extended for this study</span></span>
-      <div>
-        <h2>Read while extending this study</h2>
-        <div class="research">
-          <div class="rs">
-            <div class="rs-h"><h3>Secondary research</h3><span class="label">Sources</span></div>
-            <ul>
-              <li><b><a href="https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=11693&amp;Mode=0" target="_blank" rel="noopener">RBI: Harmonisation of TAT for failed transactions (2019)</a></b><span>Reversal timelines differ by payment system, so the refund screen shows a date per method instead of one generic promise.</span></li>
-              <li><b><a href="https://razorpay.com/docs/payments/settlements/" target="_blank" rel="noopener">Razorpay docs: About Settlements</a></b><span>The settled amount is payments minus refunds, fee and GST on the fee, with a UTR once processed. That set the order of the breakdown.</span></li>
-              <li><b><a href="https://razorpay.com/docs/payments/refunds/" target="_blank" rel="noopener">Razorpay docs: About Refunds</a></b><span>Normal and instant speeds, and partial refunds that can't exceed the captured amount, became rules in the refund drawer.</span></li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </div>
-
-
-    <div class="blk" id="layout">
-      <span class="blk-tag">Layout choices<span class="src s-work">From my work</span></span>
-      <div>
-        <h2>Where the money trail, refund date and breakdown appear</h2>
-        <p>Every number a merchant needed already existed; the layouts had to put it in order and in plain words.</p>
-        <div class="tbl-wrap"><table class="tbl">
-          <thead><tr><th>Question</th><th>Chosen</th><th>Set aside</th></tr></thead>
-          <tbody>
-            <tr><td>Where should a payment's afterlife appear?</td><td><span class="chip ok">Chosen</span> A one-line money trail column on every payment ("Settled 14 Mar", "Refund pending"), with the full timeline in the detail panel</td><td><span class="chip no">Set aside</span> Separate tabs per object; a full timeline in the list (too tall to scan)</td></tr>
-            <tr><td>What should a refund status lead with?</td><td><span class="chip ok">Chosen</span> "Customer sees it by…" a date by method, with the stage in plain words</td><td><span class="chip no">Set aside</span> Processing codes; a progress bar alone. Dates are estimates, so the wording says "by".</td></tr>
-            <tr><td>How should a settlement explain its total?</td><td><span class="chip ok">Chosen</span> A top-down breakdown from payments captured, each deduction on its own line, ending at the bank credit and UTR</td><td><span class="chip no">Set aside</span> Net amount plus a CSV; a chart alone, which can't be matched to a bank statement</td></tr>
-          </tbody>
-        </table></div>
-      </div>
-    </div>
-
-    <div class="blk" id="roles">
-      <span class="blk-tag">Roles<span class="src s-ext">Extended for this study</span></span>
-      <div>
-        <h2>Six roles, and what each can do with money</h2>
-        <p>A small merchant is one person doing everything; a growing one splits the work. Refunds move money, so for this study I set out who can do what. Roles follow the same model as the <a href="../razorpay-payment-links/">Payment Links study</a>.</p>
-        <div class="cards" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">
-          <div class="card"><span class="label">Role 01</span><h4>Owner</h4><p>Checks sales and bank credits, refunds any amount, sets the refund limit and manages team access.</p></div>
-          <div class="card"><span class="label">Role 02</span><h4>Admin</h4><p>Runs the account day to day with the owner's access, except setting the refund limit.</p></div>
-          <div class="card"><span class="label">Role 03</span><h4>Finance</h4><p>Closes the month: reconciles settlements, explains differences, exports for the ledger and GST.</p></div>
-          <div class="card"><span class="label">Role 04</span><h4>Operations</h4><p>Matches orders to payments, refunds up to the limit, retries failed refunds.</p></div>
-          <div class="card"><span class="label">Role 05</span><h4>Support</h4><p>Looks up a customer's payment, reads "customer sees it by", requests a refund with a note.</p></div>
-          <div class="card"><span class="label">Role 06</span><h4>Viewer</h4><p>Read-only, for an accountant or auditor. Customer names, phone numbers and emails are masked.</p></div>
-        </div>
-        <div class="tbl-wrap"><table class="tbl">
-          <thead><tr><th>Action</th><th>Owner</th><th>Admin</th><th>Finance</th><th>Operations</th><th>Support</th><th>Viewer</th></tr></thead>
-          <tbody>
-            <tr><td>View payments and money trail</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes, personal data masked</td></tr>
-            <tr><td>Issue a refund</td><td>Any amount</td><td>Any amount</td><td>Any amount</td><td>Up to the limit</td><td>"Request refund" with a note</td><td><span class="chip">Disabled</span> Read-only access</td></tr>
-            <tr><td>Approve a refund above the limit</td><td>Yes</td><td>Yes</td><td>Yes</td><td><span class="chip">Disabled</span> Sent to owner, admin or finance</td><td><span class="chip">Disabled</span> Sent to owner, admin or finance</td><td><span class="chip">Disabled</span> Read-only access</td></tr>
-            <tr><td>See settlement breakdown and UTR</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Totals only</td><td><span class="chip">Disabled</span> Settlement data is for finance</td><td>Yes</td></tr>
-            <tr><td>Mark a difference as explained</td><td>Yes</td><td>Yes</td><td>Yes</td><td><span class="chip">Disabled</span> Finance task</td><td><span class="chip">Disabled</span> Finance task</td><td><span class="chip">Disabled</span> Read-only access</td></tr>
-            <tr><td>Set the refund limit</td><td>Yes</td><td><span class="chip">Disabled</span> Owner only</td><td><span class="chip">Disabled</span> Owner only</td><td><span class="chip">Disabled</span> Owner only</td><td><span class="chip">Disabled</span> Owner only</td><td><span class="chip">Disabled</span> Owner only</td></tr>
-          </tbody>
-        </table></div>
-        <p>Actions a role can't take are never hidden. They show disabled with a one-line reason, so nobody wonders whether a feature exists. Support gets "Request refund" in place of the refund button, which turns a dead end into a handoff.</p>
-      </div>
-    </div>
-
-    <div class="blk" id="states">
-      <span class="blk-tag">Refund states<span class="src s-ext">Extended for this study</span></span>
+    <div class="blk" id="refund">
+      <span class="blk-tag">Refund date<span class="src s-work">From my work</span></span>
       <div class="wide">
-        <h2>Seven refund states and the sentence for each</h2>
-        <p>"Refund" looks like one action. Underneath are full and partial refunds, several partials on one payment, normal and instant speeds, approvals, and failures that happen days later at the customer's bank. For this study, I mapped every state and wrote the one sentence a merchant sees in each. The drawer only allows a partial amount up to what's left after earlier and pending refunds, and shows the instant fee before confirming.</p>
-        <figure class="fig"><img src="../../assets/images/case-studies/razorpay-refunds-settlements/refund-states.webp" width="2400" height="1400" alt="Refund state diagram with seven states: awaiting approval, requested, sent to card network, with customer's bank, credited, failed and can retry, and failed with money returned, plus the instant path and the merchant-facing sentence for each state" data-zoom loading="lazy"><figcaption><b>Refund states.</b> The instant path skips the network stages; a retriable failure loops back with another route; a final failure returns the money to the merchant's balance.</figcaption></figure>
-      </div>
-    </div>
-
-
-    <div class="blk">
-      <span class="blk-tag">Before → after<span class="src s-work">From my work</span></span>
-      <div class="wide">
-        <h2>Settlement and refund detail, before and after</h2>
-        <p>The biggest change was the settlement: from a row with a net amount to a page that traces its own payments and refunds.</p>
-        <div class="ba">
-          <img src="../../assets/images/case-studies/razorpay-refunds-settlements/before-settlement.webp" width="2400" height="1500" alt="Before: Transactions page with Payments, Refunds, Orders, Settlements and Disputes tabs; the Settlements tab lists IDs, net amounts, fee and tax totals, raw status codes and UTRs, with only a report download to explain them">
-          <div class="ba-after"><img src="../../assets/images/case-studies/razorpay-refunds-settlements/after-settlement.webp" width="2400" height="1500" alt="After: settlement detail with the bank credit and UTR on top, a line-by-line breakdown from payments captured through refunds, fee, GST and a dispute hold to the bank credit, and the payments inside the settlement with what happened to each after capture"></div>
-          <input type="range" min="0" max="100" value="50" aria-label="Drag to compare the settlement view before and after">
-          <div class="ba-line"></div>
-          <span class="ba-tag b">Before</span><span class="ba-tag a">After</span>
-        </div>
-        <p class="ba-cap">Drag to compare. Recreated screens. ₹1,96,480.00 captured becomes ₹1,84,212.60 credited, one line at a time, and each payment shows what happened to it.</p>
-
-        <h3>Refund detail</h3>
+        <h2>A refund status that leads with the day the customer sees it</h2>
+        <p><strong>The merchant is usually on the phone with a customer, so the refund screen had to give them a date they could read out.</strong> The old refund detail said "pending" and showed acquirer data as raw JSON with a null ARN, which a merchant can't repeat to anyone.</p>
+        <p>I set aside processing codes, and a progress bar on its own. The status now leads with "Customer sees it by…", a date by payment method, with the stage in plain words underneath. Dates are estimates, so the wording says "by". The detail also shows which settlement the refund is deducted from and how much of the payment is already refunded.</p>
         <div class="ba">
           <img src="../../assets/images/case-studies/razorpay-refunds-settlements/before-refund.webp" width="2400" height="1500" alt="Before: refund details as a key-value list with status pending, speed requested normal, created at as a timestamp, and acquirer data shown as raw JSON with a null ARN">
           <div class="ba-after"><img src="../../assets/images/case-studies/razorpay-refunds-settlements/after-refund.webp" width="2400" height="1500" alt="After: refund of ₹1,200.00 to a named customer, with 'Customer sees it by 22 Mar 2022', a four-step 'where the money is' tracker, the settlement it is deducted from, the payment's refunded balance and an activity log"></div>
@@ -211,71 +116,55 @@
       </div>
     </div>
 
-    <div class="blk" id="recon">
-      <span class="blk-tag">Reconciliation<span class="src s-ext">Extended for this study</span></span>
+    <div class="blk" id="settlement">
+      <span class="blk-tag">Settlement<span class="src s-work">From my work</span></span>
       <div class="wide">
-        <h2>A month-end queue sorted by difference</h2>
-        <p>For this study, I took the settlement layout one step further. The dashboard already knows the expected amount for each settlement, so the Finance view compares expected with credited, puts the biggest differences first and explains each one in place: on hold, partially settled, reversed by the bank or credited late. It shows a badge only when something needs review, so small shops that never reconcile can ignore it.</p>
-        <figure class="fig"><img src="../../assets/images/case-studies/razorpay-refunds-settlements/recon-queue.webp" width="2400" height="1500" alt="Reconciliation view for March 2022: expected, credited and unexplained totals, settlements sorted by difference with reversed, on hold, partially settled and credited-late states at the top, and a side panel explaining a partially settled batch with three held payments and a Mark as explained action" data-zoom loading="lazy"><figcaption><b>Reconciliation.</b> Matched settlements sink. "Mark as explained" needs an audit note.</figcaption></figure>
-      </div>
-    </div>
-
-
-    <div class="blk">
-      <span class="blk-tag">Data tables<span class="src s-ext">Extended for this study</span></span>
-      <div class="wide">
-        <h2>Payments tables at ten thousand rows</h2>
-        <figure class="fig"><img src="../../assets/images/case-studies/razorpay-refunds-settlements/tables.webp" width="2400" height="1500" alt="Payments table in compact density filtered by a pasted UTR, showing the 214 payments in one settlement, with a saved Month-end close view and a column settings popover where payment ID, amount and after capture are fixed" data-zoom loading="lazy"><figcaption><b>Compact density, saved view, UTR search.</b> Pasting a UTR filters to that settlement's payments.</figcaption></figure>
-        <p>A comfortable density for small shops and a compact one for finance teams, without shrinking the amounts. One search box takes an order ID, payment ID or UTR and says which kind it matched. Amounts read like a ledger: right-aligned, Indian digit grouping, negatives with a minus sign as well as red.</p>
-      </div>
-    </div>
-
-    <div class="blk" id="edge">
-      <span class="blk-tag">Edge cases<span class="src s-ext">Extended for this study</span></span>
-      <div class="wide">
-        <h2>Refunds and settlements off the happy path</h2>
-        <div class="fig-row" style="--n:2">
-          <figure class="fig"><img src="../../assets/images/case-studies/razorpay-refunds-settlements/edge-refund.webp" width="2400" height="1500" alt="Refund drawer showing ₹0.00 left to refund because a teammate refunded ₹5,000.00 at 4:12 pm while the drawer was open, with both refunds listed and the refund button disabled" data-zoom loading="lazy"><figcaption><b>Two people, one refund.</b> The balance is re-checked on submit.</figcaption></figure>
-          <figure class="fig"><img src="../../assets/images/case-studies/razorpay-refunds-settlements/edge-settlements.webp" width="2400" height="1500" alt="Settlements list with a top alert that ₹1,58,940.20 was returned because the bank account was closed, and rows for scheduled, on hold, partially settled, credited, returned and credited-late settlements across two bank accounts" data-zoom loading="lazy"><figcaption><b>Returned money is the top alert.</b> Each row says which account it went to.</figcaption></figure>
+        <h2>A settlement page that adds up to the line on the bank statement</h2>
+        <p><strong>The bank line is what merchants check us against, so the settlement had to end at that figure and its UTR.</strong> Before, a settlement was a row with a net amount, fee and tax totals, a raw status code and a report download to explain it.</p>
+        <p>There were three ways to explain the total. A net amount plus a CSV kept the spreadsheet matching. A chart looked friendlier but can't be matched to a bank statement. I chose a top-down breakdown that starts from payments captured, puts each deduction on its own line and ends at the bank credit and UTR. The cost is a longer page, which is why the bank credit and UTR sit on top and the payments inside the settlement sit below, each showing what happened to it after capture.</p>
+        <div class="ba">
+          <img src="../../assets/images/case-studies/razorpay-refunds-settlements/before-settlement.webp" width="2400" height="1500" alt="Before: Transactions page with Payments, Refunds, Orders, Settlements and Disputes tabs; the Settlements tab lists IDs, net amounts, fee and tax totals, raw status codes and UTRs, with only a report download to explain them">
+          <div class="ba-after"><img src="../../assets/images/case-studies/razorpay-refunds-settlements/after-settlement.webp" width="2400" height="1500" alt="After: settlement detail with the bank credit and UTR on top, a line-by-line breakdown from payments captured through refunds, fee, GST and a dispute hold to the bank credit, and the payments inside the settlement with what happened to each after capture"></div>
+          <input type="range" min="0" max="100" value="50" aria-label="Drag to compare the settlement view before and after">
+          <div class="ba-line"></div>
+          <span class="ba-tag b">Before</span><span class="ba-tag a">After</span>
         </div>
-        <div class="tbl-wrap"><table class="tbl">
-          <thead><tr><th>Scenario</th><th>What the merchant sees</th><th>Why</th></tr></thead>
-          <tbody>
-            <tr><td>Refund rejected by the bank</td><td>Top of Refunds with the reason and "Retry to UPI"</td><td>Otherwise the merchant thinks the customer was paid</td></tr>
-            <tr><td>Two people refund the same payment</td><td>"₹0.00 left · refunded by a teammate at 4:12 pm"</td><td>A sentence instead of an error code</td></tr>
-            <tr><td>Money held for a dispute</td><td>Its own line in the breakdown, linked to the dispute</td><td>A lower credit always has a reason</td></tr>
-            <tr><td>Bank account changed mid-cycle</td><td>Which account each batch went to</td><td>Prevents "the money never came" when it went to the old account</td></tr>
-          </tbody>
-        </table></div>
+        <p class="ba-cap">Drag to compare. Recreated screens. ₹1,96,480.00 captured becomes ₹1,84,212.60 credited, one line at a time.</p>
       </div>
     </div>
 
-
-    <div class="blk">
-      <span class="blk-tag">Rollout<span class="src s-prop">Proposed</span></span>
-      <div>
-        <h2>The order I'd release it in</h2>
-        <p>I'd start with the read-only parts: the money trail column, then the settlement breakdown beside the existing report download, so finance can check it against the file they trust. The refund drawer and roles move money, so they'd go behind a flag for a group of merchants first. The reconciliation view would go to merchants with finance roles last.</p>
+    <div class="blk" id="extended">
+      <span class="blk-tag">Off the happy path<span class="src s-ext">Extended for this study</span></span>
+      <div class="wide">
+        <h2>Refund states, roles and month-end, extended for this study</h2>
+        <p><strong>Everything in this section goes beyond the layouts I worked on at Razorpay; I extended it for this portfolio.</strong> "Refund" looks like one action. Underneath are full and partial refunds, several partials on one payment, normal and instant speeds, approvals, and failures that happen days later at the customer's bank. I mapped seven states and wrote the one sentence a merchant sees in each.</p>
+        <figure class="fig"><img src="../../assets/images/case-studies/razorpay-refunds-settlements/refund-states.webp" width="2400" height="1400" alt="Refund state diagram with seven states: awaiting approval, requested, sent to card network, with customer's bank, credited, failed and can retry, and failed with money returned, plus the instant path and the merchant-facing sentence for each state" data-zoom loading="lazy"><figcaption><b>Refund states.</b> The instant path skips the network stages; a retriable failure loops back with another route; a final failure returns the money to the merchant's balance.</figcaption></figure>
+        <p>The refund drawer only allows a partial amount up to what's left after earlier and pending refunds, shows the instant fee before confirming, and re-checks the balance on submit. If a teammate refunded the same payment while the drawer was open, it says "₹0.00 left · refunded by a teammate at 4:12 pm" instead of an error code. A refund the bank rejects goes to the top of Refunds with the reason and "Retry to UPI", because otherwise the merchant thinks the customer was paid.</p>
+        <p>Refunds move money, so I set out who can do what, using the same six roles as the <a href="../razorpay-payment-links/">Payment Links study</a>. Operations can refund up to a limit only the owner sets. Support gets "Request refund" with a note in place of the refund button, which turns a dead end into a handoff. Actions a role can't take show disabled with a one-line reason.</p>
+        <p>For month-end, the Finance view compares expected with credited for each settlement, puts the biggest differences first and explains each one in place: on hold, partially settled, reversed by the bank or credited late. Money held for a dispute gets its own line, and if the bank account changed mid-cycle, each batch says which account it went to. "Mark as explained" needs an audit note, and the badge only appears when something needs review, so small shops that never reconcile can ignore it.</p>
       </div>
     </div>
 
-    <div class="blk">
-      <span class="blk-tag">Measuring it<span class="src s-prop">Proposed</span></span>
+    <div class="blk" id="measure">
+      <span class="blk-tag">What I'd track<span class="src s-prop">Proposed</span></span>
       <div>
-        <h2>How I'd know it worked</h2>
+        <h2>What I'd track, and what I'd validate</h2>
+        <p><strong>I don't have results for this work, so these are targets I'd set, not outcomes.</strong></p>
         <ul>
-          <li>Support tickets tagged "refund status" or "payout status" per active merchant, from support tags. Fewer means merchants found the answer themselves.</li>
-          <li>Settlement report downloads per finance user, read next to settlement detail views. If the screen answers the question, downloads should drift to accountants only.</li>
+          <li>Support tickets tagged "refund status" or "payout status" per active merchant, from support tags. Calculated as tagged tickets divided by active merchants each month; the target is fewer, meaning merchants found the answer themselves.</li>
+          <li>Settlement report downloads per finance user, from product events, read next to settlement detail views. If the screen answers the question, downloads should drift to accountants only.</li>
           <li>Wrong-amount refunds reversed within a day, as a guardrail. The new drawer must not make moving money less safe.</li>
         </ul>
+        <p>I'd release the read-only parts first: the money trail column, then the settlement breakdown beside the existing report download, so finance can check it against the file they trust. The refund drawer and roles move money, so they'd go behind a flag for a group of merchants first. What I'd validate before that: whether merchants read "Customer sees it by" as a promise, and whether finance teams trust the breakdown without the CSV.</p>
       </div>
     </div>
 
-    <div class="blk">
-      <span class="blk-tag">Reflection<span class="src s-ext">Extended for this study</span></span>
+    <div class="blk" id="learned">
+      <span class="blk-tag">What I learned</span>
       <div>
         <h2>What I'd carry into the next finance screen</h2>
-        <p>Naming things the way merchants say them, "where the money is" and "customer sees it by", did more for clarity than any layout change. And every finance screen should end at a figure and a reference the merchant can match outside the dashboard, because that bank line is what they check us against.</p>
+        <p><strong>Naming things the way merchants say them did more for clarity than any layout change.</strong> "Where the money is" and "customer sees it by" are phrases a merchant can repeat to a customer.</p>
+        <p>Every finance screen should end at a figure and a reference the merchant can match outside the dashboard. And because every number a merchant needed already existed, the work was mostly putting it in order and in plain words.</p>
       </div>
     </div>
 
