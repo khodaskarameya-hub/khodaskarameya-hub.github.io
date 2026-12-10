@@ -55,7 +55,7 @@
       <span class="label">Merchant payments · Web + mobile</span>
     </div>
     <h1>Getting paid, from setup to <em>settled</em></h1>
-    <p class="cs-sum">Payment Links and Pages let a small business collect money without a website: create a request, share it, get paid. This study covers the merchant's setup in the dashboard and the page their customer opens to pay.</p>
+    <p class="cs-sum">Payment Links and Pages let a small business collect money without a website: create a request, share it, get paid. Merchants made a run of decisions without seeing the result, and after sharing they couldn't tell who had paid without opening each link. I designed the setup in the dashboard and the page their customer opens to pay.</p>
     <dl class="tldr">
       <div><dt>Problem</dt><dd>Merchants set up payment requests without seeing what their customer would get, then had to dig to find out who had paid.</dd></div>
       <div><dt>What I owned</dt><dd>As a product design intern, I designed configuration forms, custom fields, branded layouts and status views, and mapped 6+ setup steps into task flows.</dd></div>
@@ -67,7 +67,7 @@
       <div><dt>Platforms</dt><dd>Merchant dashboard (web), payer page (mobile web)</dd></div>
     </dl>
     <figure class="cs-cover"><img src="../../assets/images/case-studies/razorpay-payment-links/kv.webp" width="2400" height="1500" alt="The Payment Links list in the merchant dashboard, with status tabs, collected amounts and reminders, beside the payer's mobile page for a ₹4,500 fee request" data-zoom></figure>
-    <p class="nda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Screens are recreated from memory for this portfolio. They are not Razorpay's actual UI, and all data is fictional.</p>
+    <p class="nda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Screens are recreated from memory for this portfolio. They are not Razorpay's actual UI, and all data is fictional. The problems, task flows and design decisions are from my work; the link-state model, bulk upload, roles, edge cases and rollout were added later and are labelled.</p>
     <p class="src-key"><span>How to read this study:</span><span class="src s-work">From my work</span><span class="src s-ext">Extended for this study</span><span class="src s-prop">Proposed</span></p>
   </div>
 </section>
@@ -75,12 +75,12 @@
 <nav class="phase-rail" aria-label="Case study sections">
   <div class="wrap">
     <a href="#problem" data-phase="problem">The problem</a>
-    <a href="#states" data-phase="states">Link states</a>
+    <a href="#flows" data-phase="flows">Task flows</a>
     <a href="#create" data-phase="create">Create form</a>
+    <a href="#status" data-phase="status">Status</a>
     <a href="#payer" data-phase="payer">Payer page</a>
-    <a href="#roles" data-phase="roles">Roles</a>
-    <a href="#edge" data-phase="edge">Edge cases</a>
-    <a href="#measure" data-phase="measure">Measuring it</a>
+    <a href="#extended" data-phase="extended">Extended</a>
+    <a href="#measure" data-phase="measure">What I'd track</a>
   </div>
   <div class="rail-progress"><i></i></div>
 </nav>
@@ -92,8 +92,10 @@
     <div class="blk" id="problem">
       <span class="blk-tag">Problem<span class="src s-work">From my work</span></span>
       <div>
-        <h2>Where merchants and payers got stuck</h2>
-        <p>Setting up a link meant a run of decisions: amount, customer, expiry, partial payments, fields to collect, branding. After sharing, the merchant still needed to know who had paid. On the other side, a payer had a few seconds on a phone to decide whether the request was real.</p>
+        <h2>"Has she paid yet?" was a question about status</h2>
+        <p><strong>After sending, the merchant's real question was what state each link was in, and the old list didn't say.</strong></p>
+        <p>The list was ordered by creation date and showed status as a raw value. Status, partial amounts and expiring links had to be visible without opening each link. On the other side, a payer had a few seconds on a phone to decide whether the request was real.</p>
+        <p>So the job had two uncertain moments: before sending, when merchants chose expiry, partial payments and required fields without seeing what their customer would get, and after sending.</p>
         <div class="cards">
           <div class="card"><span class="label">Before sending</span><h4>No view of the result</h4><p>Merchants chose expiry, partial payments and required fields without seeing what their customer would get.</p></div>
           <div class="card"><span class="label">Payment Pages</span><h4>Pages needed their own data</h4><p>Fees, registrations and orders needed custom fields (batch, seats, tax ID) and branding customers would trust.</p></div>
@@ -102,11 +104,12 @@
       </div>
     </div>
 
-    <div class="blk">
+    <div class="blk" id="flows">
       <span class="blk-tag">Task flows<span class="src s-work">From my work</span></span>
       <div>
-        <h2>The merchant's six setup steps, mapped to screens</h2>
-        <p>The PMs owned the requirements. I turned them into task flows for creating, sharing, tracking and following up, and checked those flows with PMs and engineers before moving to high fidelity.</p>
+        <h2>Six setup steps, mapped before any screen</h2>
+        <p><strong>The PMs owned the requirements. I turned them into task flows for creating, sharing, tracking and following up, and checked those flows with PMs and engineers before moving to high fidelity.</strong></p>
+        <p>Each step got one home in the design. The last one became one action per row: remind, resend, re-issue or download a receipt.</p>
         <div class="tbl-wrap"><table class="tbl">
           <thead><tr><th>Merchant step</th><th>What they need to decide or know</th><th>Where it lives in the design</th></tr></thead>
           <tbody>
@@ -121,33 +124,11 @@
       </div>
     </div>
 
-    <div class="blk">
-      <span class="blk-tag">Reading<span class="src s-ext">Extended for this study</span></span>
-      <div>
-        <h2>Read while extending this study</h2>
-        <p>None of this shaped the original work; it's background for the extended parts below.</p>
-          <div class="rs">
-            <ul>
-              <li><b><a href="https://razorpay.com/docs/payments/payment-links/" target="_blank" rel="noopener">Razorpay docs: Payment Links</a></b><span>The public feature set (partial payments, expiry, reminders) lists the choices a merchant has to make.</span></li>
-              <li><b><a href="https://razorpay.com/docs/payments/payment-pages/" target="_blank" rel="noopener">Razorpay docs: Payment Pages</a></b><span>Pages are built in a no-code editor, so the field builder has to stay simple for non-technical merchants.</span></li>
-              <li><b><a href="https://baymard.com/blog/perceived-security-of-payment-form" target="_blank" rel="noopener">Baymard: perceived security in checkout</a></b><span>People judge payment safety by how a page looks; layout glitches can read as phishing.</span></li>
-              <li><b><a href="https://baymard.com/blog/checkout-flow-average-form-fields" target="_blank" rel="noopener">Baymard: minimise form fields</a></b><span>The number of fields matters more than the number of steps.</span></li>
-            </ul>
-          </div>
-      </div>
-    </div>
-
-
-    <div class="blk" id="states"><span class="blk-tag">Link states<span class="src s-ext">Extended for this study</span></span><div class="wide">
-      <h2>The seven states a link can be in</h2>
-      <p>For this study, I listed every state a link can be in (Draft, Active, Partly paid, Paid, Refunded, Expired, Cancelled) and the moves between them. The status pill, reminder copy, payer page and receipt all read from this list. Reminders and duplicate payments are events: they change what we say, never the status.</p>
-      <figure class="fig"><img src="../../assets/images/case-studies/razorpay-payment-links/link-states.webp" width="2400" height="1500" alt="State diagram of a payment link: Draft, Active, Partly paid, Paid, Refunded, Expired and Cancelled, with labelled transitions and a list of events that do not change state" data-zoom loading="lazy"><figcaption><b>Link lifecycle.</b> Terminal states have a double border. Full payment skips "Partly paid".</figcaption></figure>
-    </div></div>
-
-
     <div class="blk" id="create"><span class="blk-tag">Create form<span class="src s-work">From my work</span></span><div class="wide">
-      <h2>The create form, before and after</h2>
-      <p>The create form moved out of a dense modal into four labelled steps, with the customer's view beside the form. Rules like partial payments and expiry became switches that say what they will do, in rupees and dates. Frequent users take a click or two more, so step labels and "Save as draft" let them jump ahead.</p>
+      <h2>A create form that shows the customer's page while you set it up</h2>
+      <p><strong>The create form moved out of a dense modal into four labelled steps, with the customer's view beside the form.</strong></p>
+      <p>One modal is fast for repeat users; steps with a live preview make each decision small. I chose the steps and the preview. The cost is that frequent users take a click or two more, so step labels and "Save as draft" let them jump ahead. It was worth it because each result is visible before sending, and mistakes are caught before a customer sees them.</p>
+      <p>Rules like partial payments and expiry became switches that say what they will do, in rupees and dates.</p>
       <div class="ba">
         <img src="../../assets/images/case-studies/razorpay-payment-links/create-before.webp" width="2400" height="1500" alt="Before: a create payment link modal over the links list, with amount, customer, expiry, partial payments and reminders as checkboxes in one dense two-column form and no preview">
         <div class="ba-after"><img src="../../assets/images/case-studies/razorpay-payment-links/create-after.webp" width="2400" height="1500" alt="After: a stepped create page on step 3, payment rules, with switches for partial payments, expiry and reminders, each stating its consequence, beside a live preview of the payer page"></div>
@@ -158,35 +139,19 @@
       <p class="ba-cap">Drag to compare. Both recreated. Partial payments: "1500" in a box becomes "Ritika can pay ₹1,500.00 now; the ₹3,000.00 balance stays open", and the preview shows the same choice the payer will get.</p>
     </div></div>
 
-    <div class="blk"><span class="blk-tag">Status views<span class="src s-work">From my work</span></span><div class="wide">
-      <h2>The links list and a single link</h2>
-      <p>The list leads with status, amount collected and one next action per row, with tabs and counts per status, so "who has paid?" is answered without opening each link. Each status has one pill, one colour and one label wherever it appears.</p>
+    <div class="blk" id="status"><span class="blk-tag">Status views<span class="src s-work">From my work</span></span><div class="wide">
+      <h2>One pill, one colour, one label for every status</h2>
+      <p><strong>The list leads with status, amount collected and one next action per row, so "who has paid?" is answered without opening each link.</strong></p>
+      <p>Tabs carry a count per status. Each status has one pill, one colour and one label wherever it appears, and a single link shows money in, the balance, every attempt and what happens next.</p>
       <div class="fig-row" style="--n:2">
         <figure class="fig"><img src="../../assets/images/case-studies/razorpay-payment-links/links-list.webp" width="2400" height="1500" alt="Payment Links list with summary cards, status tabs with counts, and rows showing link ID, customer, amount, a collected progress bar, status pill, expiry and one action" data-zoom loading="lazy"><figcaption><b>Track.</b> Collected vs due in the row, and one action: remind, receipt, resend or re-issue.</figcaption></figure>
         <figure class="fig"><img src="../../assets/images/case-studies/razorpay-payment-links/link-detail.webp" width="2400" height="1500" alt="Link detail for a partly paid ₹4,500 link, with collected and balance amounts, payment attempts, an activity timeline and scheduled reminders" data-zoom loading="lazy"><figcaption><b>One link.</b> Money in, balance, every attempt and what happens next.</figcaption></figure>
       </div>
     </div></div>
 
-    <div class="blk"><span class="blk-tag">Custom fields<span class="src s-work">From my work</span></span><div>
-      <h2>Custom fields on Payment Pages</h2>
-      <p>Pages carried school fees, event registrations and B2B invoices, so the fields varied a lot. Each type checks the payer's input on the page, so mistakes are fixed there instead of the merchant chasing bad data later.</p>
-      <div class="tbl-wrap"><table class="tbl">
-        <thead><tr><th>Field type</th><th>Check on the payer page</th><th>Typical use</th></tr></thead>
-        <tbody>
-          <tr><td>Short / long text</td><td>Length limit set by the merchant</td><td>Names and references</td></tr>
-          <tr><td>Number</td><td>Min / max, whole numbers if set</td><td>Seats, quantity, roll number</td></tr>
-          <tr><td>Payer-entered amount</td><td>Min / max, capped at the balance</td><td>Donations, "pay what you owe"</td></tr>
-          <tr><td>Dropdown</td><td>Must pick one option</td><td>Options can carry their own price</td></tr>
-          <tr><td>Email / phone</td><td>Format checked when the field is left</td><td>Receipt and SMS updates</td></tr>
-          <tr><td>GSTIN</td><td>15-character format</td><td>Only when the payer asks for a GST invoice</td></tr>
-        </tbody>
-      </table></div>
-      <p>Hidden conditional fields are never required, so a payer can't be blocked by a field they can't see.</p>
-    </div></div>
-
     <div class="blk" id="payer"><span class="blk-tag">Payer page<span class="src s-work">From my work</span></span><div class="wide">
-      <h2>The payer page, before and after</h2>
-      <p>The payer didn't ask for this link, and a short URL asking for money is exactly what fraud looks like. So the branded page answers who is asking before how much.</p>
+      <h2>A payer page that says who is asking before how much</h2>
+      <p><strong>The payer didn't ask for this link, and a short URL asking for money is exactly what fraud looks like. So the branded page answers who is asking before how much.</strong></p>
       <div class="ba-pair">
         <figure><img src="../../assets/images/case-studies/razorpay-payment-links/payer-before.webp" width="1040" height="1920" alt="Before: a generic hosted payment page with the merchant name in small capitals, raw amount, link ID, an ISO timestamp for expiry and an amount field with a small partial-payment note" data-zoom loading="lazy"><span class="ba-tag b">Before</span></figure>
         <figure><img src="../../assets/images/case-studies/razorpay-payment-links/payer-after.webp" width="1040" height="1920" alt="After: the payer page leads with the merchant logo and verification, then the amount and purpose, a due date, a choice between full and part payment, an itemised breakdown and a pay button" data-zoom loading="lazy"><span class="ba-tag a">After</span></figure>
@@ -197,81 +162,31 @@
         <div class="card"><h4>Expiry as a date</h4><p>"Due by 31 Mar 2022", never a countdown. Urgency is a phishing signal.</p></div>
         <div class="card"><h4>Part payment in rupees</h4><p>The minimum and what happens to the balance are written before the payer chooses.</p></div>
       </div>
+      <p>Pages carried school fees, event registrations and B2B invoices, so each field type checks the payer's input on the page. Mistakes are fixed there instead of the merchant chasing bad data later. Hidden conditional fields are never required, so a payer can't be blocked by a field they can't see.</p>
     </div></div>
 
-    <div class="blk"><span class="blk-tag">Bulk and reminders<span class="src s-ext">Extended for this study</span></span><div class="wide">
-      <h2>Bulk creation and reminders</h2>
-      <p>For this study, I added two things a school collecting term fees would need. Bulk upload has a review step that separates rows that must be fixed from rows that only need a second look, with the reason under the exact cell. Reminders are scheduled relative to expiry, quote the balance at send time, and stop once a link is paid, cancelled or expired.</p>
-      <div class="fig-row" style="--n:2">
-        <figure class="fig"><img src="../../assets/images/case-studies/razorpay-payment-links/bulk-review.webp" width="2400" height="1500" alt="Bulk create review step for a 226-row file: 214 ready, 9 warnings, 3 needing a fix, with the problem cell highlighted and explained in each row" data-zoom loading="lazy"><figcaption><b>Bulk review.</b> Rows that need a fix are skipped; one bad row never stops the rest.</figcaption></figure>
-        <figure class="fig"><img src="../../assets/images/case-studies/razorpay-payment-links/reminders.webp" width="2400" height="1500" alt="Reminder settings: a default schedule of 7 days, 3 days and on the expiry day by SMS, email and WhatsApp, always-on limits, and an SMS preview quoting the live balance" data-zoom loading="lazy"><figcaption><b>Reminders.</b> One a day at most, quiet hours, opt-outs per channel.</figcaption></figure>
-      </div>
+    <div class="blk" id="extended"><span class="blk-tag">Link states and edge cases<span class="src s-ext">Extended for this study</span></span><div class="wide">
+      <h2>Seven states, and six ways money could go wrong</h2>
+      <p><strong>For this study, I listed every state a link can be in (Draft, Active, Partly paid, Paid, Refunded, Expired, Cancelled), and the status pill, reminder copy, payer page and receipt all read from that list.</strong></p>
+      <p>Reminders and duplicate payments are events: they change what we say, never the status. I walked six cases through the model, and if an answer needed a state that didn't exist, the model changed first, then the screens. Expiry is checked when payment starts, so a payment in progress completes. A second payment on one link is flagged on the row and refunded, and both sides are told.</p>
+      <figure class="fig"><img src="../../assets/images/case-studies/razorpay-payment-links/link-states.webp" width="2400" height="1500" alt="State diagram of a payment link: Draft, Active, Partly paid, Paid, Refunded, Expired and Cancelled, with labelled transitions and a list of events that do not change state" data-zoom loading="lazy"><figcaption><b>Link lifecycle.</b> Terminal states have a double border. Full payment skips "Partly paid".</figcaption></figure>
+      <p>I also added bulk upload with a review step, reminders that stop once a link is paid, cancelled or expired, and a role map where actions a role can't take are shown disabled with a one-line reason, never hidden. Roles follow the same model as the <a href="../razorpay-refunds-settlements/">Refunds study</a>. For a rollout, I'd never change a live link under a payer: new links only, for a small share of merchants first.</p>
     </div></div>
 
-    <div class="blk" id="roles"><span class="blk-tag">Roles<span class="src s-ext">Extended for this study</span></span><div>
-      <h2>What each role can do with a link</h2>
-      <p>For this study, I mapped which teammates can move money and which can only look. Roles follow the same model as the <a href="../razorpay-refunds-settlements/">Refunds study</a>. Actions a role can't take are shown disabled with a one-line reason, never hidden.</p>
-      <div class="tbl-wrap"><table class="tbl">
-        <thead><tr><th>Action</th><th>Owner</th><th>Admin</th><th>Finance</th><th>Operations</th><th>Support</th><th>Viewer</th></tr></thead>
-        <tbody>
-          <tr><td>Create and share links</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td><span class="chip">Disabled</span> Read-only access</td></tr>
-          <tr><td>Send reminders / resend</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td><span class="chip">Disabled</span> Read-only access</td></tr>
-          <tr><td>Edit or cancel a live link</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td><span class="chip">Disabled</span> Ask operations or finance</td><td><span class="chip">Disabled</span> Read-only access</td></tr>
-          <tr><td>Refund a payment</td><td>Any amount</td><td>Any amount</td><td>Any amount</td><td>Up to the limit</td><td>"Request refund" with a note</td><td><span class="chip">Disabled</span> Read-only access</td></tr>
-          <tr><td>Export with personal data</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Masked</td><td>Masked</td><td>Masked</td></tr>
-          <tr><td>Change page branding</td><td>Yes</td><td>Yes</td><td><span class="chip">Disabled</span> Owner or admin task</td><td><span class="chip">Disabled</span> Owner or admin task</td><td><span class="chip">Disabled</span> Owner or admin task</td><td><span class="chip">Disabled</span> Read-only access</td></tr>
-        </tbody>
-      </table></div>
-    </div></div>
-
-    <div class="blk" id="edge"><span class="blk-tag">Edge cases<span class="src s-ext">Extended for this study</span></span><div>
-      <h2>Six cases where money could go wrong</h2>
-      <p>For this study, I walked each case through the state model. If the answer needed a state that didn't exist, the model changed first, then the screens.</p>
+    <div class="blk" id="measure"><span class="blk-tag">What I'd track<span class="src s-prop">Proposed</span></span><div>
+      <h2>What I'd track, and what I'd validate</h2>
+      <p><strong>I don't have outcome numbers for this work, so these are proposed measures, labelled as targets.</strong></p>
       <ul>
-        <li>The link expires while the payer is paying: expiry is checked when payment starts, so a payment in progress completes.</li>
-        <li>The payer types more than the balance: payer-entered amounts are capped, and the field says why.</li>
-        <li>Two payments arrive for one link: the second is flagged on the row and refunded, and both sides are told.</li>
-        <li>A personal link is shared in a group: the page says who the request is for; open links are a separate, explicit choice.</li>
-        <li>The merchant edits the amount after sharing: the amount locks once opened, and changing it re-issues the link.</li>
-        <li>An SMS or WhatsApp message fails: delivery status shows per channel, with "Resend by email".</li>
-      </ul>
-    </div></div>
-
-
-    <div class="blk"><span class="blk-tag">What changed<span class="src s-work">From my work</span></span><div class="wide"><h2>The main screens, before and after</h2>
-      <div class="changes">
-        <div class="chg head"><div>Before</div><div>After</div><div>Why it matters</div></div>
-        <div class="chg"><div data-l="Before">One dense modal; rules as checkboxes and bare numbers</div><div data-l="After">Four labelled steps; rules as switches that state their result</div><div data-l="Why it matters">Each decision is small and its result is visible before sending</div></div>
-        <div class="chg"><div data-l="Before">No view of what the customer gets until the link is live</div><div data-l="After">Preview of the payer page beside the form</div><div data-l="Why it matters">Mistakes are caught before a customer sees them</div></div>
-        <div class="chg"><div data-l="Before">List ordered by creation date; status as a raw value</div><div data-l="After">Status tabs with counts, collected vs due, one action per row</div><div data-l="Why it matters">"Who has paid?" is answered from the list</div></div>
-        <div class="chg"><div data-l="Before">Payer page leads with an amount and a link ID</div><div data-l="After">Leads with who is asking, then amount, purpose and due date</div><div data-l="Why it matters">A stranger can judge whether the request is real</div></div>
-      </div>
-    </div></div>
-
-    <div class="blk"><span class="blk-tag">Rollout<span class="src s-prop">Proposed</span></span><div>
-      <h2>How I'd roll it out</h2>
-      <p>Merchants already have links in customers' hands, so I'd never change a live link under a payer.</p>
-      <ol>
-        <li>Internal test merchants, until every state appears correctly end to end.</li>
-        <li>New links only, for a small share of merchants; existing links untouched.</li>
-        <li>Bulk and reminders, for merchants who already use bulk.</li>
-        <li>Everyone, once the guardrails hold for a full billing cycle.</li>
-      </ol>
-      <p>I'd pause if duplicate payments or payments on expired links went up at all.</p>
-    </div></div>
-
-    <div class="blk" id="measure"><span class="blk-tag">Measuring it<span class="src s-prop">Proposed</span></span><div>
-      <h2>How I'd know it worked</h2>
-      <ul>
-        <li>Links paid before expiry: the share of shared links that reach Paid in time, read from link status events.</li>
+        <li>Links paid before expiry: links that reach Paid before their expiry, divided by links shared, read from link status events.</li>
         <li>Setup drop-off by step: drafts started but never shared, split by the last step reached, to show which decision still stops merchants.</li>
         <li>"Has my customer paid?" tickets: support questions about status, compared before and after. The list should answer them first.</li>
       </ul>
+      <p>The screens here are recreated and I don't know the post-launch outcome. The first thing I'd validate is whether frequent users accept the extra clicks in the stepped form, by watching time to share for repeat creators.</p>
     </div></div>
 
     <div class="blk"><span class="blk-tag">Reflection<span class="src s-work">From my work</span></span><div>
-      <h2>What I'd carry forward</h2>
-      <p>Mapping the whole job, not only the form, showed that the uncertain moments came before sending and after it. Showing the customer's view while configuring turned settings into something the merchant could check.</p>
+      <h2>What I learned</h2>
+      <p>Mapping the whole job, not only the form, showed that the uncertain moments came before sending and after it. Showing the customer's view while configuring turned settings into something the merchant could check. And when I extended the study, changing the state model before the screens kept every surface saying the same thing.</p>
     </div></div>
 
   <nav class="next" aria-label="Next case study"><a href="../flipkart-video-shopping/"><div><span class="label">Next case study</span><b>Video-led shopping</b></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></nav>
